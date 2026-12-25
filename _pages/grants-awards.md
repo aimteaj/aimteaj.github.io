@@ -165,6 +165,22 @@ description: ""
     </div>
   </article>
 
+  <article class="ga-row ga-grant" data-cat="compute education">
+    <div class="ga-meta">
+      <div class="ga-logo"><img src="{{ '/assets/img/sponsors/nairr.webp' | relative_url }}" alt="" loading="lazy"></div>
+      <div class="ga-sponsor">National Science Foundation</div>
+      <div class="ga-program">NAIRR Pilot Start-Up allocation (NAIRR260570)</div>
+      <div class="ga-amount">2,000 GPU hours</div>
+    </div>
+    <div class="ga-body">
+      <h3 class="ga-title">CoastSight: NSF-led NAIRR Pilot Start-Up Allocation</h3>
+      <p>Through the National Artificial Intelligence Research Resource (NAIRR) Pilot, CoastSight has been allocated 2,000 GPU hours on the San Diego Supercomputer Center (SDSC) Expanse AI resource, a national high-performance computing platform. VIP students on the team will get hands-on experience with advanced multimodal AI models and national-scale GPU computing.</p>
+      <div class="ga-links">
+        <a href="https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR260570" target="_blank" rel="noopener">View the award (NAIRR260570)</a>
+      </div>
+    </div>
+  </article>
+
   <article class="ga-row ga-grant" data-cat="education">
     <div class="ga-meta">
       <div class="ga-logo"><img src="{{ '/assets/img/sponsors/nsf.webp' | relative_url }}" alt="" loading="lazy"></div>
