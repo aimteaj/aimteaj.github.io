@@ -51,6 +51,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/talks-service/";
           },
+        },{id: "nav-cs-conference-deadlines",
+          title: "CS Conference Deadlines",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/conferences/";
+          },
         },{id: "news-our-paper-titled-securing-privacy-in-cloud-based-whiteboard-services-against-health-attribute-inference-attacks-has-been-published-in-ieee-transactions-on-artificial-intelligence",
           title: 'Our paper, titled “Securing Privacy in Cloud-Based Whiteboard Services Against Health Attribute Inference...',
           description: "",
