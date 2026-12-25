@@ -264,6 +264,8 @@ jekyll-minifier:
       "assets/json/conferences.json",
       "assets/js/pages-plus.js",
       "assets/css/pages-plus.css",
+      "assets/js/pubs.js",
+      "assets/css/pubs.css",
     ]
 
 # -----------------------------------------------------------------------------
