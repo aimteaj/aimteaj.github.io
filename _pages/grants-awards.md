@@ -49,6 +49,7 @@ description: ""
         <a href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2553868" target="_blank" rel="noopener">View NSF award page</a>
       </div>
     </div>
+
   </article>
 
   <article class="ga-row">
@@ -88,6 +89,23 @@ description: ""
       </div>
       <div class="ga-links">
         <a href="https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR250393" target="_blank" rel="noopener">View project details</a>
+      </div>
+    </div>
+
+  </article>
+
+  <article class="ga-row">
+    <div class="ga-meta">
+      <div class="ga-sponsor">Florida Atlantic University</div>
+      <div class="ga-program">1FAU Seed Program, FY2027</div>
+      <div class="ga-role">PI</div>
+      <div class="ga-amount">$62,000</div>
+    </div>
+    <div class="ga-body">
+      <h3 class="ga-title">CoralLens: Watch Less, Verify More: Evidence-Grounded Coral Reef Monitoring with Vision-Language Models</h3>
+      <p>Makes coral reef monitoring from long underwater videos faster and more trustworthy. CoralLens selects the few frames worth examining, clarifies murky footage, and uses vision-language models to write monitoring reports in which every finding cites the frames that support it, so marine scientists can watch less and verify more. Co-PI: Dr. Bing Ouyang. Project period: January to December 2027.</p>
+      <div class="ga-links">
+        <a href="https://speedlab-git.github.io/corallens/" target="_blank" rel="noopener">CoralLens project page</a>
       </div>
     </div>
   </article>
