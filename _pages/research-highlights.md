@@ -8,6 +8,10 @@ nav: true
 nav_order: 2
 ---
 
+<link rel="stylesheet" href="{{ '/assets/lab-projects/lab-projects.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/lab-projects/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script defer src="{{ '/assets/lab-projects/lab-projects.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+
 <div class="research-highlights-page">
 
 {% assign lab = site.data.lab_projects %}
@@ -18,7 +22,13 @@ nav_order: 2
       <p class="lab-lead">Project pages for some of our recent and ongoing works.</p>
     </div>
     <div class="lp">
-      <div id="lab-projects-root"></div>
+      <div id="lab-projects-root"><div class="lp-skel" aria-hidden="true">
+        <div class="lp-skel-reel"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lp-skel-chips"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lp-skel-row"><b></b><span><i></i><i></i><i></i><i></i></span></div>
+        <div class="lp-skel-row"><b></b><span><i></i><i></i><i></i><i></i></span></div>
+        <div class="lp-skel-row"><b></b><span><i></i><i></i><i></i><i></i></span></div>
+      </div></div>
       <noscript><p>Turn on JavaScript to see the project pages, or visit <a href="https://speedlab.network/projects">speedlab.network/projects</a>.</p></noscript>
     </div>
   </section>
@@ -572,7 +582,3 @@ html[data-theme="dark"] .status-pill { color: #86efac; }
   .teaser-card, .mini-card { transition: none; }
 }
 </style>
-
-<link rel="stylesheet" href="{{ '/assets/lab-projects/lab-projects.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<link rel="stylesheet" href="{{ '/assets/lab-projects/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<script defer src="{{ '/assets/lab-projects/lab-projects.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
