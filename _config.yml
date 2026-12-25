@@ -270,7 +270,6 @@ jekyll-minifier:
       "assets/css/ri.css",
       "assets/js/home-plus.js",
       "assets/css/home-plus.css",
-      "assets/json/impact.json",
     ]
 
 # -----------------------------------------------------------------------------
