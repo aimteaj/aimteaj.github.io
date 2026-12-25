@@ -1,6 +1,7 @@
 ---
 layout: post
-date: 2026-12-24 12:00:00 -0500
+date: 2026-12-24
+spotlight: true
 inline: true
 related_posts: false
 ---

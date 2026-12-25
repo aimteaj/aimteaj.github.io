@@ -205,7 +205,13 @@ layout: default
     <div class="hm-tl">
       {% for item in news %}
         {% assign y = item.date | date: '%Y' %}
-        <article class="hm-ni" data-year="{{ y }}">
+        <article
+          class="hm-ni"
+          data-year="{{ y }}"
+          {% if item.spotlight %}
+            data-spot="1"
+          {% endif %}
+        >
           <button class="hm-nh" type="button" aria-expanded="false">
             <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d' }}</time>
             <span class="hm-ncat"></span>
@@ -2006,18 +2012,21 @@ layout: default
     });
 
     // ---- Spotlight carousel: the three newest stories
+    var spotItems = items.filter(function (it) {
+      return it.dataset.spot === '1';
+    });
     var spot = root.querySelector('.hm-spot'),
-      SPOT_N = Math.min(3, items.length),
+      SPOT_N = spotItems.length,
       cur = 0,
       timer = null,
       DUR = 7000;
     var cards = [],
       dots = [];
-    if (spot && SPOT_N > 1) {
+    if (spot && SPOT_N > 0) {
       var track = spot.querySelector('.hm-spot-track'),
         dwrap = spot.querySelector('.hm-spot-dots');
       for (var i = 0; i < SPOT_N; i++) {
-        var it = items[i],
+        var it = spotItems[i],
           cat = it.dataset.c;
         var card = document.createElement('article');
         card.className = 'hm-sc';
@@ -2054,6 +2063,7 @@ layout: default
         dots.push(d);
       }
       spot.hidden = false;
+      if (SPOT_N < 2) spot.querySelector('.hm-spot-ctl').hidden = true;
       function go(k, dir) {
         var prev = cur;
         cur = (k + SPOT_N) % SPOT_N;
@@ -2072,7 +2082,7 @@ layout: default
       }
       function schedule() {
         clearTimeout(timer);
-        if (RM) return;
+        if (RM || SPOT_N < 2) return;
         timer = setTimeout(function () {
           if (spot.classList.contains('is-paused') || document.hidden) return schedule();
           go(cur + 1);
@@ -2123,9 +2133,9 @@ layout: default
       tl.querySelectorAll('.hm-yr').forEach(function (y) {
         y.remove();
       });
-      var skip = filter === 'all' && !q && cards.length ? SPOT_N : 0;
+
       var match = items.filter(function (it, i) {
-        return i >= skip && (filter === 'all' || it.dataset.c === filter) && (!q || it.dataset.text.indexOf(q) > -1);
+        return (filter === 'all' || it.dataset.c === filter) && (!q || it.dataset.text.indexOf(q) > -1);
       });
       items.forEach(function (it) {
         it.hidden = true;
