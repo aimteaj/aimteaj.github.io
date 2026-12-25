@@ -10,10 +10,28 @@ description: ""
 
 <div class="ga">
 
-  <h2 class="ga-h2">Research grants</h2>
+  <section class="ga-hero" aria-label="At a glance">
+    <div class="ga-stat"><span class="ga-stat-n" data-to="277500" data-prefix="$">$277,500</span><span class="ga-stat-l">in awarded grant funding as PI<em>CRII, CoralLens and CoastSight; compute allocations not counted</em></span></div>
+    <div class="ga-stat"><span class="ga-stat-n" data-count="grant">9</span><span class="ga-stat-l">grants, allocations and student awards</span></div>
+    <div class="ga-stat"><span class="ga-stat-n" data-count="honor">8</span><span class="ga-stat-l">honors and distinctions</span></div>
+    <div class="ga-stat"><span class="ga-stat-n" data-to="13">13</span><span class="ga-stat-l">papers from the NSF CRII award</span></div>
+  </section>
 
-  <article class="ga-row">
+  <div class="ga-bar">
+    <div class="ga-tabs" role="group" aria-label="Filter">
+      <button class="ga-tab is-on" data-f="all" aria-pressed="true">All <span></span></button>
+      <button class="ga-tab" data-f="research" aria-pressed="false"><i class="fa-solid fa-flask" aria-hidden="true"></i>Research grants <span></span></button>
+      <button class="ga-tab" data-f="compute" aria-pressed="false"><i class="fa-solid fa-microchip" aria-hidden="true"></i>Compute allocations <span></span></button>
+      <button class="ga-tab" data-f="education" aria-pressed="false"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Education and students <span></span></button>
+      <button class="ga-tab" data-f="honor" aria-pressed="false"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Honors <span></span></button>
+    </div>
+  </div>
+
+  <h2 class="ga-h2 ga-h2--grants">Research grants</h2>
+
+  <article class="ga-row ga-grant" data-cat="research">
     <div class="ga-meta">
+      <div class="ga-logo"><img src="{{ '/assets/img/sponsors/nsf.webp' | relative_url }}" alt="" loading="lazy"></div>
       <div class="ga-sponsor">National Science Foundation</div>
       <div class="ga-program">CISE Research Initiation Initiative (CRII)</div>
       <div class="ga-role">Sole PI</div>
@@ -52,8 +70,9 @@ description: ""
 
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-grant" data-cat="compute">
     <div class="ga-meta">
+      <div class="ga-logo"><img src="{{ '/assets/img/sponsors/access.webp' | relative_url }}" alt="" loading="lazy"></div>
       <div class="ga-sponsor">National Science Foundation</div>
       <div class="ga-program">ACCESS Explore allocation (CIS262111)</div>
       <div class="ga-role">PI</div>
@@ -65,8 +84,9 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-grant" data-cat="compute">
     <div class="ga-meta">
+      <div class="ga-logo"><img src="{{ '/assets/img/sponsors/nairr.webp' | relative_url }}" alt="" loading="lazy"></div>
       <div class="ga-sponsor">National Science Foundation</div>
       <div class="ga-program">National Artificial Intelligence Research Resource (NAIRR) Pilot</div>
       <div class="ga-role">Sole PI</div>
@@ -94,8 +114,9 @@ description: ""
 
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-grant" data-cat="research">
     <div class="ga-meta">
+      <div class="ga-logo ga-logo--mono" aria-hidden="true">FAU</div>
       <div class="ga-sponsor">Florida Atlantic University</div>
       <div class="ga-program">1FAU Seed Program, FY2027</div>
       <div class="ga-role">PI</div>
@@ -110,12 +131,13 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-grant" data-cat="research education">
     <div class="ga-meta">
+      <div class="ga-logo"><img src="{{ '/assets/img/sponsors/fau-vip.webp' | relative_url }}" alt="" loading="lazy"></div>
       <div class="ga-sponsor">Florida Atlantic University</div>
-      <div class="ga-program">Vertically Integrated Projects (VIP) Program</div>
+      <div class="ga-program">Vertically Integrated Projects (VIP) Program, 2026</div>
       <div class="ga-role">Lead PI</div>
-      <div class="ga-amount ga-year">2026</div>
+      <div class="ga-amount">$48,000</div>
     </div>
     <div class="ga-body">
       <h3 class="ga-title">CoastSight: Generative and Vision-Language AI for Disaster Intelligence</h3>
@@ -127,8 +149,9 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-grant" data-cat="compute education">
     <div class="ga-meta">
+      <div class="ga-logo"><img src="{{ '/assets/img/sponsors/nairr.webp' | relative_url }}" alt="" loading="lazy"></div>
       <div class="ga-sponsor">National Science Foundation</div>
       <div class="ga-program">NAIRR Pilot Classroom, Prototype National Research Platform (PNRP)</div>
       <div class="ga-role">PI</div>
@@ -143,8 +166,9 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-grant" data-cat="education">
     <div class="ga-meta">
+      <div class="ga-logo"><img src="{{ '/assets/img/sponsors/nsf.webp' | relative_url }}" alt="" loading="lazy"></div>
       <div class="ga-sponsor">National Science Foundation</div>
       <div class="ga-program">CISE Research Experiences for Undergraduates (REU), via the Computing Research Association</div>
       <div class="ga-role">Student funding award</div>
@@ -158,8 +182,9 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-grant" data-cat="research">
     <div class="ga-meta">
+      <div class="ga-logo"><img src="{{ '/assets/img/sponsors/orau.webp' | relative_url }}" alt="" loading="lazy"></div>
       <div class="ga-sponsor">Oak Ridge Associated Universities</div>
       <div class="ga-program">Research Innovation Partnership Grant</div>
       <div class="ga-role">Lead PI</div>
@@ -174,8 +199,9 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-grant" data-cat="research">
     <div class="ga-meta">
+      <div class="ga-logo"><img src="{{ '/assets/img/sponsors/dhs.webp' | relative_url }}" alt="" loading="lazy"></div>
       <div class="ga-sponsor">U.S. Department of Homeland Security</div>
       <div class="ga-program">Criminal Investigations and Network Analysis Center (CINA)</div>
       <div class="ga-role">SIU PI, in collaboration with FIU</div>
@@ -191,9 +217,9 @@ description: ""
     </div>
   </article>
 
-  <h2 class="ga-h2 ga-h2--next">Honors and distinctions</h2>
+  <h2 class="ga-h2 ga-h2--next ga-h2--honors">Honors and distinctions</h2>
 
-  <article class="ga-row">
+  <article class="ga-row ga-honor" data-cat="honor">
     <div class="ga-meta"><div class="ga-yearbig">2023–2026</div></div>
     <div class="ga-body">
       <h3 class="ga-title">Stanford University World's Top 2% Scientists</h3>
@@ -201,7 +227,7 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-honor" data-cat="honor">
     <div class="ga-meta"><div class="ga-yearbig">2024</div></div>
     <div class="ga-body">
       <h3 class="ga-title">Outstanding Teacher of the Year Award</h3>
@@ -209,7 +235,7 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-honor" data-cat="honor">
     <div class="ga-meta"><div class="ga-yearbig">2022</div></div>
     <div class="ga-body">
       <h3 class="ga-title">Real Triumphs Graduate Award</h3>
@@ -221,7 +247,7 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-honor" data-cat="honor">
     <div class="ga-meta"><div class="ga-yearbig">2022</div></div>
     <div class="ga-body">
       <h3 class="ga-title">Outstanding Student Life Award: Graduate Scholar of the Year</h3>
@@ -229,7 +255,7 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-honor" data-cat="honor">
     <div class="ga-meta"><div class="ga-yearbig">2021</div></div>
     <div class="ga-body">
       <h3 class="ga-title">Best Graduate Student in Research Award</h3>
@@ -237,7 +263,7 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-honor" data-cat="honor">
     <div class="ga-meta"><div class="ga-yearbig">2021</div></div>
     <div class="ga-body">
       <h3 class="ga-title">Second Place, Graduate Student Scholarly Forum</h3>
@@ -245,7 +271,7 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-honor" data-cat="honor">
     <div class="ga-meta"><div class="ga-yearbig ga-yearbig--muted">FIU</div></div>
     <div class="ga-body">
       <h3 class="ga-title">University-Wide Outstanding Master's Degree Graduate Award</h3>
@@ -253,7 +279,7 @@ description: ""
     </div>
   </article>
 
-  <article class="ga-row">
+  <article class="ga-row ga-honor" data-cat="honor">
     <div class="ga-meta"><div class="ga-yearbig">2019</div></div>
     <div class="ga-body">
       <h3 class="ga-title">Best Paper Award, CSCI 2019</h3>
@@ -264,107 +290,177 @@ description: ""
 </div>
 
 <style>
-.ga { max-width: 980px; margin: 0 auto; }
+.ga [hidden] { display: none !important; }
+.ga { --ga-acc: var(--global-theme-color); }
+.ga a { text-decoration: none; }
 
-.ga-h2 {
-  font-size: 1.65rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  margin: 0.5rem 0 0.25rem;
-  padding-bottom: 0.9rem;
-  border-bottom: 2px solid var(--global-text-color);
-}
-.ga-h2--next { margin-top: 3.5rem; }
+/* At a glance */
+.ga-hero { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; margin: 0.4rem 0 1.4rem; }
+.ga-stat { position: relative; overflow: hidden; padding: 1.1rem 1.1rem 1rem; border-radius: 14px; border: 1px solid var(--global-divider-color); background: var(--global-card-bg-color); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.ga-stat::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #6d28d9, #1d4ed8, #0e7490, #be185d); }
+.ga-stat:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15,23,42,0.08); }
+.ga-stat-n { display: block; font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, #6d28d9, #1d4ed8 55%, #be185d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[data-theme="dark"] .ga-stat-n { background-image: linear-gradient(135deg, #c4b5fd, #93c5fd 55%, #f9a8d4); }
+.ga-stat-l { display: block; margin-top: 0.35rem; font-size: 0.86rem; font-weight: 600; line-height: 1.35; color: var(--global-text-color); }
+.ga-stat-l em { display: block; margin-top: 0.25rem; font-style: normal; font-weight: 400; font-size: 0.74rem; color: var(--global-text-color-light); }
 
-.ga-row {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 2.25rem;
-  padding: 1.9rem 0;
-  border-bottom: 1px solid var(--global-divider-color);
-}
+/* Filter bar */
+.ga-bar { position: sticky; top: 56px; z-index: 5; padding: 0.6rem 0; margin-bottom: 0.4rem; background: var(--global-bg-color); border-bottom: 1px solid var(--global-divider-color); }
+.ga-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.ga-tab { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.86rem; font-weight: 600; padding: 0.38rem 0.85rem; border-radius: 999px; border: 1px solid var(--global-divider-color); color: var(--global-text-color); transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
+.ga-tab i { color: var(--global-theme-color); font-size: 0.8rem; }
+.ga-tab span { font-weight: 700; color: var(--global-text-color-light); font-variant-numeric: tabular-nums; }
+.ga-tab:hover { border-color: var(--global-theme-color); transform: translateY(-1px); }
+.ga-tab.is-on { background: var(--global-theme-color); border-color: var(--global-theme-color); color: #fff; }
+.ga-tab.is-on i, .ga-tab.is-on span { color: rgba(255,255,255,0.85); }
+.ga-tab:focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: 2px; }
 
-.ga-meta { font-size: 0.92rem; line-height: 1.45; }
-.ga-sponsor { font-weight: 700; color: var(--global-text-color); }
-.ga-program { color: var(--global-text-color-light); margin-top: 0.15rem; }
-.ga-role {
-  display: inline-block;
-  margin-top: 0.85rem;
-  padding: 0.18rem 0.65rem;
-  border: 1px solid var(--global-theme-color);
-  border-radius: 4px;
-  color: var(--global-theme-color);
-  font-weight: 600;
-  font-size: 0.82rem;
-}
-.ga-amount {
-  margin-top: 0.6rem;
-  font-size: 1.35rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--global-text-color);
-}
-.ga-amount.ga-year { font-size: 0.95rem; font-weight: 600; color: var(--global-text-color-light); }
+/* Section headings */
+.ga-h2 { font-size: 1.35rem; font-weight: 800; margin: 1.6rem 0 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--global-text-color); color: var(--global-text-color); }
+.ga-h2--next { margin-top: 2.6rem; }
 
-.ga-yearbig {
-  font-size: 1.6rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--global-theme-color);
-  line-height: 1.2;
-}
-.ga-yearbig--muted { color: var(--global-text-color-light); font-size: 1.15rem; padding-top: 0.25rem; }
+/* Grant cards */
+.ga-grant { position: relative; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 1.6rem; padding: 1.3rem 1.4rem; margin-bottom: 1rem; border-radius: 16px; border: 1px solid var(--global-divider-color); background: var(--global-card-bg-color); transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
+.ga-grant::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--global-theme-color) 9%, transparent), transparent 60%); opacity: 0; transition: opacity 0.25s ease; }
+.ga-grant:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(15,23,42,0.09); border-color: color-mix(in srgb, var(--global-theme-color) 35%, var(--global-divider-color)); }
+.ga-grant:hover::after { opacity: 1; }
+.ga-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; min-width: 0; }
+.ga-logo { width: 100%; height: 72px; display: grid; place-items: center; padding: 0.6rem 0.9rem; margin-bottom: 0.45rem; border-radius: 12px; background: #fff; border: 1px solid var(--global-divider-color); transition: transform 0.25s ease; }
+.ga-logo img { max-width: 100%; max-height: 52px; object-fit: contain; }
+.ga-logo--mono { font-size: 1.6rem; font-weight: 900; letter-spacing: 0.12em; color: #003366; background: linear-gradient(135deg, #e8f0fb, #fdf2f2); }
+.ga-grant:hover .ga-logo { transform: scale(1.03); }
+.ga-sponsor { font-size: 0.95rem; font-weight: 800; line-height: 1.3; color: var(--global-text-color); }
+.ga-program { font-size: 0.84rem; line-height: 1.4; color: var(--global-text-color-light); }
+.ga-role { display: inline-block; margin-top: 0.25rem; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.02em; padding: 0.16rem 0.6rem; border-radius: 999px; color: var(--global-theme-color); background: color-mix(in srgb, var(--global-theme-color) 11%, transparent); border: 1px solid color-mix(in srgb, var(--global-theme-color) 30%, transparent); }
+.ga-amount { margin-top: 0.35rem; font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--global-text-color); }
+.ga-amount.ga-year { font-size: 0.95rem; font-weight: 700; color: var(--global-text-color-light); }
+.ga-body { min-width: 0; }
+.ga-title { font-size: 1.12rem; font-weight: 800; line-height: 1.4; margin: 0 0 0.5rem; color: var(--global-text-color); transition: color 0.2s ease; }
+.ga-grant:hover .ga-title { color: var(--global-theme-color); }
+.ga-body p { font-size: 0.95rem; line-height: 1.65; color: var(--global-text-color); margin: 0 0 0.6rem; }
+.ga-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+.ga-links a { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 700; padding: 0.34rem 0.8rem; border-radius: 999px; color: var(--global-theme-color); border: 1px solid color-mix(in srgb, var(--global-theme-color) 40%, transparent); transition: background 0.18s ease, color 0.18s ease; }
+.ga-links a::after { content: "\2197"; font-size: 0.8em; }
+.ga-links a:hover { background: var(--global-theme-color); color: #fff; }
 
-.ga-title {
-  font-size: 1.18rem;
-  font-weight: 700;
-  line-height: 1.4;
-  margin: 0 0 0.55rem;
-  color: var(--global-text-color);
-}
-.ga-body p { margin: 0 0 0.6rem; line-height: 1.65; color: var(--global-text-color); max-width: 68ch; }
+/* Publications: animated bars */
+.ga-pubs { margin: 0.9rem 0 0.4rem; padding: 0.9rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--global-theme-color) 5%, transparent); border: 1px solid color-mix(in srgb, var(--global-theme-color) 18%, transparent); }
+.ga-pubs-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; font-size: 0.86rem; font-weight: 700; color: var(--global-text-color); }
+.ga-pubs-total { font-size: 0.78rem; font-weight: 800; padding: 0.1rem 0.55rem; border-radius: 999px; color: #fff; background: var(--global-theme-color); }
+.ga-pubs table { width: 100%; border-collapse: collapse; margin: 0; }
+.ga-pubs td { padding: 0.22rem 0; border: 0; font-size: 0.84rem; color: var(--global-text-color); vertical-align: middle; }
+.ga-pubs td:first-child { width: 46%; padding-right: 0.8rem; }
+.ga-pubs td:last-child { font-weight: 700; }
+.ga-bar-c { display: flex; align-items: center; gap: 0.5rem; }
+.ga-bar-t { flex: 1; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--global-text-color) 8%, transparent); overflow: hidden; }
+.ga-bar-f { display: block; height: 100%; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, #6d28d9, var(--global-theme-color)); transform: scaleX(0); transform-origin: left; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0ms); }
+.ga-pubs.is-in .ga-bar-f { transform: scaleX(1); }
+.ga-bar-n { min-width: 1ch; font-variant-numeric: tabular-nums; }
 
-.ga-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 0.75rem; }
-.ga-links a {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--global-theme-color);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-.ga-links a:hover { text-decoration-thickness: 2px; }
-.ga-links a:focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: 3px; border-radius: 2px; }
+/* Honors: timeline */
+.ga-honors { position: relative; padding-left: 44px; }
+.ga-honors::before { content: ""; position: absolute; left: 15px; top: 0.5rem; bottom: 0.5rem; width: 2px; border-radius: 2px; background: linear-gradient(#b45309, var(--global-divider-color)); }
+.ga-honor { position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1.2rem; padding: 1rem 1.1rem; margin-bottom: 0.7rem; border-radius: 14px; border: 1px solid transparent; transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+.ga-honor:hover { background: var(--global-card-bg-color); border-color: var(--global-divider-color); transform: translateX(3px); }
+.ga-hic { position: absolute; left: -44px; top: 1.05rem; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; color: #b45309; background: var(--global-bg-color); border: 2px solid color-mix(in srgb, #b45309 55%, transparent); transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+.ga-honor:hover .ga-hic { background: #b45309; color: #fff; transform: scale(1.1); }
+html[data-theme="dark"] html[data-theme="dark"] .ga-honor:hover .ga-hic { background: #fcd34d; color: #111827; }
+.ga-yearbig { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; color: #b45309; line-height: 1.3; }
+html[data-theme="dark"] .ga-yearbig { color: #fcd34d; }
+.ga-yearbig--muted { color: var(--global-text-color-light); }
+.ga-honor:hover .ga-title { color: #b45309; }
+html[data-theme="dark"] .ga-honor:hover .ga-title { color: #fcd34d; }
 
-/* CRII publication ledger */
-.ga-pubs {
-  margin: 1.1rem 0 0.4rem;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 6px;
-  overflow: hidden;
-  max-width: 560px;
-}
-.ga-pubs-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 0.7rem 1rem;
-  font-weight: 700;
-  font-size: 0.92rem;
-  background: var(--global-card-bg-color);
-  border-bottom: 1px solid var(--global-divider-color);
-}
-.ga-pubs-total { color: var(--global-theme-color); font-variant-numeric: tabular-nums; }
-.ga-pubs table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.92rem; }
-.ga-pubs td { padding: 0.45rem 1rem; border: 0; border-bottom: 1px solid var(--global-divider-color); color: var(--global-text-color); }
-.ga-pubs tr:last-child td { border-bottom: 0; }
-.ga-pubs td:last-child { text-align: right; width: 3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Scroll reveal */
+.ga.ga-js .ga-rv { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.ga.ga-js .ga-rv.is-in { opacity: 1; transform: none; }
+.ga-grant.ga-rv.is-in:hover { transform: translateY(-3px); }
+.ga-honor.ga-rv.is-in:hover { transform: translateX(3px); }
 
-@media (max-width: 720px) {
-  .ga-row { grid-template-columns: 1fr; gap: 0.9rem; padding: 1.5rem 0; }
-  .ga-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.9rem; }
-  .ga-program { flex-basis: 100%; }
-  .ga-role { margin-top: 0.4rem; }
-  .ga-amount { margin-top: 0.4rem; font-size: 1.1rem; }
+@media (max-width: 860px) {
+  .ga-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ga-grant { grid-template-columns: 1fr; gap: 0.9rem; }
+  .ga-logo { max-width: 240px; }
+  .ga-honor { grid-template-columns: 1fr; gap: 0.3rem; }
+  .ga-pubs td:first-child { width: 55%; }
+  .ga-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.2rem; scrollbar-width: none; }
+  .ga-tab { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ga *, .ga *::before, .ga *::after { transition: none !important; }
+  .ga.ga-js .ga-rv { opacity: 1; transform: none; }
+  .ga-bar-f { transform: none; }
 }
 </style>
+
+<script>
+(function () {
+  var root = document.querySelector('.ga'); if (!root) return;
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var IO = 'IntersectionObserver' in window;
+  root.classList.add('ga-js');
+  var grants = [].slice.call(root.querySelectorAll('.ga-grant')), honors = [].slice.call(root.querySelectorAll('.ga-honor'));
+
+  // Honors sit on a timeline
+  if (honors.length) {
+    var wrap = document.createElement('div'); wrap.className = 'ga-honors';
+    honors[0].parentNode.insertBefore(wrap, honors[0]);
+    honors.forEach(function (h) { wrap.appendChild(h); var ic = document.createElement('span'); ic.className = 'ga-hic'; ic.setAttribute('aria-hidden', 'true'); ic.innerHTML = '<i class="fa-solid fa-trophy"></i>'; h.insertBefore(ic, h.firstChild); });
+  }
+
+  // Publication tables become bars
+  root.querySelectorAll('.ga-pubs').forEach(function (box) {
+    var rows = [].slice.call(box.querySelectorAll('tr')), max = 0;
+    rows.forEach(function (r) { max = Math.max(max, +r.cells[1].textContent || 0); });
+    rows.forEach(function (r, i) {
+      var n = +r.cells[1].textContent || 0;
+      r.cells[1].innerHTML = '<span class="ga-bar-c"><span class="ga-bar-t"><span class="ga-bar-f" style="--w:' + Math.round(n / max * 100) + '%;--d:' + i * 60 + 'ms"></span></span><span class="ga-bar-n">' + n + '</span></span>';
+    });
+  });
+
+  // Pointer glow on grant cards
+  grants.forEach(function (g) {
+    g.addEventListener('pointermove', function (e) { var r = g.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
+
+  // Filters
+  var tabs = root.querySelectorAll('.ga-tab'), hG = root.querySelector('.ga-h2--grants'), hH = root.querySelector('.ga-h2--honors');
+  function has(el, f) { return f === 'all' || (' ' + el.dataset.cat + ' ').indexOf(' ' + f + ' ') > -1; }
+  tabs.forEach(function (t) {
+    var f = t.dataset.f, n = grants.concat(honors).filter(function (el) { return has(el, f); }).length;
+    t.querySelector('span').textContent = n;
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { var on = x === t; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+      grants.forEach(function (g) { g.hidden = !has(g, f); });
+      honors.forEach(function (h) { h.hidden = !has(h, f); });
+      hG.hidden = !grants.some(function (g) { return !g.hidden; });
+      hH.hidden = !honors.some(function (h) { return !h.hidden; });
+      if (hH.hidden === false && hG.hidden) hH.style.marginTop = '1.6rem'; else hH.style.marginTop = '';
+      grants.concat(honors).forEach(function (el) { el.classList.add('is-in'); });
+    });
+  });
+  root.querySelector('[data-count="grant"]').textContent = grants.length;
+  root.querySelector('[data-count="honor"]').textContent = honors.length;
+
+  // Count-up stats
+  root.querySelectorAll('.ga-stat-n').forEach(function (el) {
+    var to = el.dataset.to ? +el.dataset.to : +el.textContent, pre = el.dataset.prefix || '';
+    var fmt = function (v) { return pre + Math.round(v).toLocaleString('en-US'); };
+    if (RM || !IO) { el.textContent = fmt(to); return; }
+    el.textContent = fmt(0);
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      var t0 = performance.now();
+      (function tick(now) { var k = Math.min(1, (now - t0) / 1200); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); })(t0);
+    }, { threshold: 0.5 });
+    io.observe(el);
+  });
+
+  // Reveal cards and bars as they scroll in
+  var rv = grants.concat(honors), boxes = [].slice.call(root.querySelectorAll('.ga-pubs'));
+  rv.forEach(function (el) { el.classList.add('ga-rv'); });
+  if (RM || !IO) { rv.concat(boxes).forEach(function (el) { el.classList.add('is-in'); }); return; }
+  var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io2.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  rv.concat(boxes).forEach(function (el) { io2.observe(el); });
+})();
+</script>

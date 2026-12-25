@@ -112,3 +112,10 @@ html[data-theme="dark"] .lp .project-btn--primary {
 .lp .project-figure {
   color: var(--navy);
 }
+
+.lab-section--projects {
+  margin-top: 0.2rem;
+}
+.lab-section--projects .lp-head {
+  margin-bottom: 0.2rem;
+}

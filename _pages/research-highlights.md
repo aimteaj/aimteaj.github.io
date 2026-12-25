@@ -15,8 +15,6 @@ nav_order: 2
   <!-- ===== Projects: mirrored from the SPEED Lab Projects page (speedlab.network/projects) ===== -->
   <section class="lab-section lab-section--projects">
     <div class="lp-head">
-      <div class="lab-eyebrow">Research</div>
-      <h2 class="lab-title">Projects</h2>
       <p class="lab-lead">Project pages for some of our recent and ongoing works.</p>
     </div>
     <div class="lp">
