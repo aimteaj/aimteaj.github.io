@@ -1,4 +1,4 @@
-/* Home page extras: "This week in the lab" ticker and typed vision line. */
+/* Home page extras: "This month in the lab" ticker and typed vision line. */
 (function () {
   "use strict";
   var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -11,40 +11,10 @@
   // ---------- ticker
   var tk = document.querySelector(".tk");
   if (tk) {
-    var VENUES = [
-      "NeurIPS",
-      "ICML",
-      "ICLR",
-      "CVPR",
-      "ICCV",
-      "ECCV",
-      "ACL",
-      "EMNLP",
-      "NAACL",
-      "AAAI",
-      "IJCAI",
-      "KDD",
-      "WACV",
-      "IJCNN",
-      "ICDCS",
-      "COLING",
-    ];
     var parts = [];
-    // latest news headlines, as classified by the news timeline
-    [].slice
-      .call(document.querySelectorAll(".hm-ni"))
-      .slice(0, 4)
-      .forEach(function (n) {
-        if (n.dataset.h) parts.push({ k: "news", ic: "fa-bolt", t: n.dataset.h, href: "#hm-news" });
-      });
-    [].slice.call(tk.querySelectorAll(".tk-talks li")).forEach(function (li) {
-      parts.push({
-        k: "talk",
-        ic: "fa-microphone",
-        t: li.textContent.trim() + (li.dataset.date ? " (" + li.dataset.date + ")" : ""),
-        href: li.dataset.link || "/talks-service/",
-      });
-    });
+    // One news item: the highlighted story (CoralLens grant), else the newest
+    var lead = document.querySelector('.hm-ni[data-spot="1"]') || document.querySelector(".hm-ni");
+    if (lead && lead.dataset.h) parts.push({ k: "news", ic: "fa-bolt", t: lead.dataset.h, href: "#hm-news" });
     function render() {
       var item = function (p) {
         return (
@@ -83,39 +53,31 @@
       .then(function (d) {
         var now = Date.now(),
           up = [];
+        var limit = now + 31 * 864e5;
         d.venues.forEach(function (v) {
-          if (VENUES.indexOf(v.t) < 0) return;
+          if (v.k !== "A*" || v.a !== "AI") return;
           (v.x || []).forEach(function (e) {
             (e.r || []).forEach(function (r) {
-              if (r.p && Date.parse(r.p) > now) up.push({ v: v.t, y: e.y, t: Date.parse(r.p) });
+              var t = r.p && Date.parse(r.p);
+              if (t && t > now && t <= limit) up.push({ v: v.t, y: e.y, t: t });
             });
           });
         });
         up.sort(function (a, b) {
           return a.t - b.t;
         });
-        up.slice(0, 3).forEach(function (u) {
+        up.slice(0, 1).forEach(function (u) {
           var days = Math.ceil((u.t - now) / 864e5);
           parts.push({
             k: "deadline",
             ic: "fa-hourglass-half",
-            t: u.v + " " + u.y + " paper deadline in " + days + (days === 1 ? " day" : " days"),
+            t: u.v + " " + u.y + " (CORE A*) paper deadline in " + days + (days === 1 ? " day" : " days"),
             href: "/conferences/#s=" + encodeURIComponent(u.v),
           });
         });
       })
       .catch(function () {})
       .then(function () {
-        // interleave so each kind appears early
-        var by = { news: [], deadline: [], talk: [] };
-        parts.forEach(function (p) {
-          by[p.k].push(p);
-        });
-        parts = [];
-        for (var i = 0; i < 4; i++)
-          ["news", "deadline", "talk"].forEach(function (k) {
-            if (by[k][i]) parts.push(by[k][i]);
-          });
         render();
       });
   }

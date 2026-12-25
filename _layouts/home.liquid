@@ -18,15 +18,9 @@ layout: default
       <p class="hm-tag" aria-label="Building AI that is trustworthy, robust, efficient and multimodal">
         Building AI that is <span class="hm-rot" aria-hidden="true"><span class="hm-rot-w">trustworthy</span></span>
       </p>
-      {% assign tk = site.data.talks_service.talks %}
-      <div class="tk" aria-label="This week in the lab" data-conf="{{ '/assets/json/conferences.json' | relative_url }}" hidden>
-        <span class="tk-label"><i></i>This week in the lab</span>
+      <div class="tk" aria-label="This month in the lab" data-conf="{{ '/assets/json/conferences.json' | relative_url }}" hidden>
+        <span class="tk-label"><i></i>This month in the lab</span>
         <div class="tk-view"><div class="tk-track"></div></div>
-        <ul class="tk-talks" hidden>
-          {% for t in tk limit: 2 %}
-            <li data-date="{{ t.date }}" data-link="{{ t.link }}">{{ t.kind }}: {{ t.title }}</li>
-          {% endfor %}
-        </ul>
       </div>
       <p class="hm-role">
         Assistant Professor of Electrical Engineering and Computer Science<br>
