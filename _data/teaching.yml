@@ -5,17 +5,13 @@ courses:
   ml: "Machine Learning & Soft Computing"
   ds: "Data Structures"
   genai: "Generative AI"
-  llm: "Large Language Models"
+  llm: "Introduction to Large Language Models"
 
 terms:
   - term: "Spring 2027"
     school: "fau"
-    courses: [ai]
-    note: "CAP 4630, about 95 students, with GPU labs supported by an NSF NAIRR Pilot Classroom allocation"
-  - term: "Fall 2026"
-    school: "fau"
     courses: [llm]
-    note: "New course"
+    note: "COT 6930, new graduate course, with GPU labs supported by an NSF NAIRR Pilot Classroom allocation"
   - term: "Spring 2026"
     school: "fau"
     courses: [ai]
@@ -51,8 +47,8 @@ schools:
   siu: "Southern Illinois University Carbondale"
 
 developed:
-  - title: "Large Language Models"
-    detail: "New course, Fall 2026, Florida Atlantic University"
+  - title: "Introduction to Large Language Models"
+    detail: "COT 6930, new graduate course, Spring 2027, Florida Atlantic University"
   - title: "Generative AI: Computing and Ethical Perspectives"
     detail: "Interdisciplinary undergraduate course, University Honors Program, Spring 2025, SIU"
   - title: "CS491-955: Generative Artificial Intelligence"
