@@ -13,6 +13,22 @@ description: ""
 {% assign prog_people = 0 %}{% for p in m.programs %}{% if p.people %}{% assign prog_people = prog_people | plus: p.people.size %}{% endif %}{% endfor %}
 
 <div class="mt">
+  <section class="pp-spotwrap" aria-label="Student spotlight">
+    <h2 class="pp-h">Student spotlight <span class="pp-live"><i></i>Recent</span></h2>
+    <div class="pp-spot">
+      {% for x in m.spotlight %}
+      <article class="pp-card" data-kind="{{ x.kind }}">
+        <span class="pp-ic" aria-hidden="true"><i class="fa-solid {{ x.icon }}"></i></span>
+        <div>
+          <div class="pp-meta"><span class="pp-kind">{{ x.kind }}</span><span>{{ x.when }}</span></div>
+          {% if x.link %}<a class="pp-who" href="{{ x.link }}" target="_blank" rel="noopener">{{ x.who }}</a>{% else %}<span class="pp-who">{{ x.who }}</span>{% endif %}
+          <p class="pp-title">{{ x.title }}</p>
+          <p class="pp-detail">{{ x.detail }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
 
   <div class="mt-tabs" role="tablist" aria-label="Filter mentees by group">
     <button class="mt-tab is-on" role="tab" aria-selected="true" data-f="all"><span class="mt-n">All</span><span class="mt-l">groups</span></button>
@@ -35,7 +51,7 @@ description: ""
     <div class="mt-people">
       {% for p in m.phd %}
       <div class="mt-person mt-item">
-        <div class="mt-avatar" aria-hidden="true">{{ p.name | slice: 0 }}</div>
+        {% assign nm = p.name | remove: "." | split: " " %}<div class="mt-avatar" aria-hidden="true">{{ nm.first | slice: 0 }}{{ nm.last | slice: 0 }}</div>
         <div>
           <div class="mt-name">{{ p.name }}</div>
           <div class="mt-sub">{{ p.role }}</div>
@@ -125,6 +141,7 @@ description: ""
   <p class="mt-empty" hidden>No mentees match that search.</p>
 </div>
 
+<script defer src="{{ '/assets/js/pages-plus.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <style>
 .mt [hidden] { display: none !important; }
 .mt { max-width: 980px; margin: 0 auto; }
@@ -216,6 +233,7 @@ html[data-theme="dark"] .mt-award { color: #facc15; }
 }
 @media (prefers-reduced-motion: reduce) { .mt-more summary::before { transition: none; } }
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/pages-plus.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <script>
 (function () {

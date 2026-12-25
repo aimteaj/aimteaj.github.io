@@ -23,7 +23,6 @@ nav_order: 8
 
   <div class="cx-presets" aria-label="Quick picks">
     <span>Quick picks</span>
-    <button type="button" class="cx-pre" data-preset="lab">SPEED Lab venues</button>
     <button type="button" class="cx-pre" data-preset="ai">Top AI and ML</button>
     <button type="button" class="cx-pre" data-preset="sec">Top security</button>
     <button type="button" class="cx-pre" data-preset="astar">All CORE A*</button>

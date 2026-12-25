@@ -48,6 +48,12 @@ talks:
     venue: "AAAI 2023 Workshop (AI2SE), Washington, DC"
 
 lab_presentations:
+  - date: "December 2026"
+    venue: "NeurIPS 2026"
+    what: "Main Track paper on robustness-induced hallucination (HALS), presented by Md Zarif Hossain"
+  - date: "October 2026"
+    venue: "EMNLP 2026"
+    what: "Three papers (two Main Track, one Industry Track), presented by Awal Ahmed Fime"
   - date: "June 2026"
     venue: "CVPR 2026, Denver"
     what: "When Data is Scarce, Learn to Adapt (FAML)"

@@ -10,6 +10,7 @@ courses:
 terms:
   - term: "Spring 2027"
     school: "fau"
+    upcoming: true
     courses: [llm]
     note: "COT 6930, new graduate course, with GPU labs supported by an NSF NAIRR Pilot Classroom allocation"
   - term: "Spring 2026"

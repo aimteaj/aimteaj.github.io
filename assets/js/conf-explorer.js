@@ -29,35 +29,6 @@
     utc: { label: "UTC", zone: "UTC" },
     et: { label: "Eastern (Boca Raton)", zone: "America/New_York" },
   };
-  var LAB = [
-    "NeurIPS",
-    "ICML",
-    "ICLR",
-    "CVPR",
-    "ICCV",
-    "ECCV",
-    "ACL",
-    "EMNLP",
-    "NAACL",
-    "AAAI",
-    "IJCAI",
-    "WACV",
-    "IJCNN",
-    "ICTAI",
-    "KDD",
-    "ICDCS",
-    "BigData",
-    "COLING",
-    "MM",
-    "ICMLA",
-    "AISTATS",
-    "UAI",
-    "COLM",
-    "S&P",
-    "CCS",
-    "USENIX Security",
-    "NDSS",
-  ];
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -1360,15 +1331,7 @@
   }
   function preset(p) {
     var d = defaults();
-    if (p === "lab") {
-      S.sel = LAB.filter(function (t) {
-        return venues.some(function (v) {
-          return v.t === t;
-        });
-      });
-      S.ranks = RANKS.slice();
-      S.areas = [];
-    } else if (p === "astar") {
+    if (p === "astar") {
       S.sel = [];
       S.ranks = ["A*"];
       S.areas = [];

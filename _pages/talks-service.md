@@ -13,6 +13,30 @@ description: ""
 {% assign n_talks = d.talks.size | plus: d.lab_presentations.size %}
 
 <div class="ts">
+  <section aria-label="Highlights">
+    <h2 class="pp-h">Highlights</h2>
+    <div class="pp-spot">
+      {% for x in d.leadership limit: 3 %}
+      <article class="pp-card" data-kind="Role">
+        <span class="pp-ic" aria-hidden="true"><i class="fa-solid fa-crown"></i></span>
+        <div>
+          <div class="pp-meta"><span class="pp-kind">Leadership</span><span>{{ x.year }}</span></div>
+          <span class="pp-who">{{ x.role }}</span>
+          <p class="pp-title">{{ x.venue }}</p>
+        </div>
+      </article>
+      {% endfor %}
+      {% assign tk = d.talks | first %}
+      <article class="pp-card" data-kind="Talk">
+        <span class="pp-ic" aria-hidden="true"><i class="fa-solid fa-microphone-lines"></i></span>
+        <div>
+          <div class="pp-meta"><span class="pp-kind">{{ tk.kind }}</span><span>{{ tk.date }}</span></div>
+          {% if tk.link %}<a class="pp-who" href="{{ tk.link }}" target="_blank" rel="noopener">{{ tk.title }}</a>{% else %}<span class="pp-who">{{ tk.title }}</span>{% endif %}
+          <p class="pp-title">{{ tk.venue }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <div class="ts-tabs" role="group" aria-label="Filter by activity">
     <button class="ts-tab is-on" data-f="all" aria-pressed="true"><span class="ts-n">All</span><span class="ts-l">activities</span></button>
@@ -58,6 +82,7 @@ description: ""
         {% endfor %}
       </ul>
     </details>
+
   </section>
 
   <section class="ts-sec" data-g="review">
@@ -112,6 +137,7 @@ description: ""
   </section>
 </div>
 
+<script defer src="{{ '/assets/js/pages-plus.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <style>
 .ts [hidden] { display: none !important; }
 .ts { max-width: 980px; margin: 0 auto; }
@@ -180,6 +206,7 @@ description: ""
 }
 @media (prefers-reduced-motion: reduce) { .ts-more summary::before { transition: none; } }
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/pages-plus.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <script>
 (function () {

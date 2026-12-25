@@ -10,6 +10,13 @@ description: ""
 {% assign t = site.data.teaching %}
 
 <div class="tc">
+  {% assign n_dev = t.developed.size %}{% assign n_schools = t.schools.size %}
+  <section class="pp-stats" aria-label="At a glance">
+    <div class="pp-stat"><b data-to="{{ t.terms.size }}">{{ t.terms.size }}</b><span>teaching terms since 2022</span></div>
+    <div class="pp-stat"><b data-to="{{ t.courses.size }}">{{ t.courses.size }}</b><span>courses taught</span></div>
+    <div class="pp-stat"><b data-to="{{ n_dev }}">{{ n_dev }}</b><span>new courses developed</span></div>
+    <div class="pp-stat"><b data-to="{{ n_schools }}">{{ n_schools }}</b><span>universities</span></div>
+  </section>
 
   <div class="tc-courses" role="group" aria-label="Highlight terms by course">
     {% for c in t.courses %}
@@ -23,14 +30,14 @@ description: ""
   </div>
   <p class="tc-hint" aria-live="polite">Select a course to highlight the terms it was taught.</p>
 
-  {% for s in t.schools %}
-  {% assign sk = s[0] %}
+{% for s in t.schools %}
+{% assign sk = s[0] %}
   <section class="tc-school">
     <h2 class="tc-h2">{{ s[1] }}{% if sk == "fau" %}<span class="tc-now">Current</span>{% endif %}</h2>
     <ol class="tc-timeline">
       {% for term in t.terms %}{% if term.school == sk %}
-      <li class="tc-term" data-c="{{ term.courses | join: ' ' }}">
-        <div class="tc-when">{{ term.term }}</div>
+      <li class="tc-term{% if term.upcoming %} is-up{% endif %}" data-c="{{ term.courses | join: ' ' }}">
+        <div class="tc-when">{{ term.term }}{% if term.upcoming %}<br><span class="tc-upcoming">Upcoming</span>{% endif %}</div>
         <div class="tc-what">
           {% for k in term.courses %}<span class="tc-pill" data-c="{{ k }}">{{ t.courses[k] }}</span>{% endfor %}
           {% if term.note %}<div class="tc-note">{{ term.note }}</div>{% endif %}
@@ -63,6 +70,7 @@ description: ""
 
 </div>
 
+<script defer src="{{ '/assets/js/pages-plus.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <style>
 .tc [hidden] { display: none !important; }
 .tc { max-width: 980px; margin: 0 auto; }
@@ -119,6 +127,7 @@ description: ""
 }
 @media (prefers-reduced-motion: reduce) { .tc-term, .tc-term::before, .tc-pill { transition: none; } }
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/pages-plus.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <script>
 (function () {
