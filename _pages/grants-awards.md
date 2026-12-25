@@ -11,7 +11,6 @@ description: ""
 <div class="ga">
 
   <section class="ga-hero" aria-label="At a glance">
-    <div class="ga-stat"><span class="ga-stat-n" data-to="277500" data-prefix="$">$277,500</span><span class="ga-stat-l">in awarded grant funding as PI<em>CRII, CoralLens and CoastSight; compute allocations not counted</em></span></div>
     <div class="ga-stat"><span class="ga-stat-n" data-count="grant">9</span><span class="ga-stat-l">grants, allocations and student awards</span></div>
     <div class="ga-stat"><span class="ga-stat-n" data-count="honor">8</span><span class="ga-stat-l">honors and distinctions</span></div>
     <div class="ga-stat"><span class="ga-stat-n" data-to="13">13</span><span class="ga-stat-l">papers from the NSF CRII award</span></div>
@@ -295,7 +294,7 @@ description: ""
 .ga a { text-decoration: none; }
 
 /* At a glance */
-.ga-hero { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; margin: 0.4rem 0 1.4rem; }
+.ga-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin: 0.4rem 0 1.4rem; }
 .ga-stat { position: relative; overflow: hidden; padding: 1.1rem 1.1rem 1rem; border-radius: 14px; border: 1px solid var(--global-divider-color); background: var(--global-card-bg-color); transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .ga-stat::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #6d28d9, #1d4ed8, #0e7490, #be185d); }
 .ga-stat:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15,23,42,0.08); }
@@ -378,7 +377,7 @@ html[data-theme="dark"] .ga-honor:hover .ga-title { color: #fcd34d; }
 .ga-honor.ga-rv.is-in:hover { transform: translateX(3px); }
 
 @media (max-width: 860px) {
-  .ga-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ga-hero { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ga-grant { grid-template-columns: 1fr; gap: 0.9rem; }
   .ga-logo { max-width: 240px; }
   .ga-honor { grid-template-columns: 1fr; gap: 0.3rem; }
