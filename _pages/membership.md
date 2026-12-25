@@ -30,7 +30,7 @@ description: ""
     </div>
   </section>
 
-  <section class="lt" aria-label="Lab family tree">
+  <section class="lt" aria-label="Lab family tree" data-photo="{{ '/assets/img/Imteaj-Headshot-480.webp' | relative_url }}" data-photo-fallback="{{ '/assets/img/Imteaj-Headshot.png' | relative_url }}">
     <h2 class="pp-h">Lab family tree <span class="lt-sub">current students and alumni</span></h2>
     <div class="lt-bar">
       <div class="lt-chips" role="group" aria-label="Show">

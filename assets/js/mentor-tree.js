@@ -228,10 +228,30 @@
         var g = d3.select(this),
           c = d.data.color;
         if (d.data.kind === "root") {
-          g.append("circle").attr("r", 46).attr("class", "lt-halo");
-          g.append("circle").attr("r", 38).attr("fill", "url(#lt-core)").attr("filter", "url(#lt-glow)");
-          g.append("text").attr("class", "lt-rootname").attr("dy", "-0.15em").text("Ahmed");
-          g.append("text").attr("class", "lt-rootname").attr("dy", "1.05em").text("Imteaj");
+          g.append("circle").attr("r", 50).attr("class", "lt-halo");
+          g.append("circle").attr("r", 42).attr("fill", "url(#lt-core)").attr("filter", "url(#lt-glow)");
+          var photo = box.dataset.photo;
+          if (photo) {
+            defs.append("clipPath").attr("id", "lt-me").append("circle").attr("r", 38);
+            var img = g
+              .append("image")
+              .attr("class", "lt-photo")
+              .attr("href", photo)
+              .attr("x", -38)
+              .attr("y", -38)
+              .attr("width", 76)
+              .attr("height", 76)
+              .attr("preserveAspectRatio", "xMidYMin slice")
+              .attr("clip-path", "url(#lt-me)");
+            img.on("error", function () {
+              if (box.dataset.photoFallback && img.attr("href") !== box.dataset.photoFallback) img.attr("href", box.dataset.photoFallback);
+            });
+            g.append("circle").attr("r", 38).attr("class", "lt-photo-ring");
+            g.append("title").text(raw.name);
+          } else {
+            g.append("text").attr("class", "lt-rootname").attr("dy", "-0.15em").text("Ahmed");
+            g.append("text").attr("class", "lt-rootname").attr("dy", "1.05em").text("Imteaj");
+          }
         } else if (d.data.kind === "group") {
           g.append("circle").attr("r", 27).attr("fill", c).attr("filter", "url(#lt-glow)");
           g.append("text").attr("class", "lt-gcount").attr("dy", "0.35em").text(d.count);
