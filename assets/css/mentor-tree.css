@@ -418,3 +418,9 @@ html[data-theme="dark"] .lt-hon {
     animation: none;
   }
 }
+.lt-photo-ring {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  pointer-events: none;
+}
