@@ -64,7 +64,7 @@ description: ""
           {% for p in m.masters %}{"name": {{ p.name | jsonify }}, "role": "Master's thesis or project (graduated)", "focus": {{ p.topic | jsonify }}, "status": "alumni"}{% unless forloop.last %},{% endunless %}{% endfor %}
         ]},
         {"key": "ug", "name": "Undergraduate", "icon": "fa-flask", "color": "#15803d", "people": [
-          {% for p in m.undergrad %}{"name": {{ p.name | jsonify }}, "role": "Undergraduate researcher", "focus": {{ p.topic | jsonify }}, "status": {% if p.topic contains "Alumnus" or p.topic contains "Alumna" %}"alumni"{% else %}"current"{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}
+          {% for p in m.undergrad %}{"name": {{ p.name | jsonify }}, "role": "Undergraduate researcher", "focus": {{ p.topic | jsonify }}, "status": {% if p.alumni or p.topic contains "Alumnus" or p.topic contains "Alumna" %}"alumni"{% else %}"current"{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}
         ]},
         {"key": "prog", "name": "REU / RET", "icon": "fa-people-group", "color": "#be185d", "teams": [
           {% assign progs = m.programs | where_exp: "x", "x.people" %}{% for t in progs %}{"name": {{ t.title | remove: " Site Mentor" | jsonify }}, "title": {{ t.title | jsonify }}, "period": {{ t.note | jsonify }}, "people": [{% for st in t.people %}{"name": {{ st | jsonify }}, "role": {{ t.note | jsonify }}, "status": "alumni"}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}

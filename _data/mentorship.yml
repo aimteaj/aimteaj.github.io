@@ -144,10 +144,12 @@ masters:
 undergrad:
   - name: "Nadia D Lafontant"
     topic: "Resource-Efficient Fine-Tuning of Vision-Language Models"
+    alumni: true
   - name: "Shelly Abramov"
     topic: "Undergraduate Researcher (CRA REU); Honorable Mention, 2026–2027 CRA Outstanding Undergraduate Researcher Award"
   - name: "Ian Tudor"
     topic: "Drone Swarming, Distributed Streaming, and Learning"
+    alumni: true
   - name: "Thomas Zemen"
     topic: "Alumnus, now Software Engineer at Mastercard"
   - name: "Thomas Boyd"
