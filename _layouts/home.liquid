@@ -18,6 +18,16 @@ layout: default
       <p class="hm-tag" aria-label="Building AI that is trustworthy, robust, efficient and multimodal">
         Building AI that is <span class="hm-rot" aria-hidden="true"><span class="hm-rot-w">trustworthy</span></span>
       </p>
+      {% assign tk = site.data.talks_service.talks %}
+      <div class="tk" aria-label="This week in the lab" data-conf="{{ '/assets/json/conferences.json' | relative_url }}" hidden>
+        <span class="tk-label"><i></i>This week in the lab</span>
+        <div class="tk-view"><div class="tk-track"></div></div>
+        <ul class="tk-talks" hidden>
+          {% for t in tk limit: 2 %}
+            <li data-date="{{ t.date }}" data-link="{{ t.link }}">{{ t.kind }}: {{ t.title }}</li>
+          {% endfor %}
+        </ul>
+      </div>
       <p class="hm-role">
         Assistant Professor of Electrical Engineering and Computer Science<br>
         <a href="https://www.fau.edu/" target="_blank" rel="noopener">Florida Atlantic University</a>, Boca Raton
@@ -39,6 +49,7 @@ layout: default
         >
         <a href="https://orcid.org/0000-0002-6975-3997" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a>
       </nav>
+      <div class="cc" data-src="{{ '/assets/json/impact.json' | relative_url }}?v={{ site.time | date: '%s' }}" hidden></div>
     </div>
   </header>
 
@@ -140,6 +151,17 @@ layout: default
       <p class="ri-tip">Point at a domain to learn more, or select it to see related papers.</p>
     </aside>
   </div>
+
+  <section class="vz" aria-label="SPEED Lab vision">
+    <span class="vz-mark" aria-hidden="true">“</span>
+    <p class="vz-line" aria-live="off"><span class="vz-text"></span><span class="vz-caret" aria-hidden="true"></span></p>
+    <ul class="vz-src" hidden>
+      <li>Making multimodal AI secure, robust and trustworthy, from the cloud to the edge.</li>
+      <li>Turning vision-language models into reliable tools for cities, oceans, roads and hospitals.</li>
+      <li>Training the next generation of researchers to build AI that people can trust.</li>
+    </ul>
+    <span class="vz-by">SPEED Lab vision</span>
+  </section>
 
   <nav class="hm-jump" aria-label="On this page">
     <a href="#hm-highlights"><i class="fa-solid fa-trophy" aria-hidden="true"></i>2026 highlights</a>
@@ -348,6 +370,8 @@ layout: default
   </section>
 </div>
 
+<link rel="stylesheet" href="{{ '/assets/css/home-plus.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script defer src="{{ '/assets/js/home-plus.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <link rel="stylesheet" href="{{ '/assets/css/ri.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <script defer src="{{ '/assets/js/ri.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <style>

@@ -50,7 +50,8 @@ description: ""
     <h2 class="mt-h2">Doctoral advising</h2>
     <div class="mt-people">
       {% for p in m.phd %}
-      <div class="mt-person mt-item">
+      <div class="mt-person mt-item mt-flip" tabindex="0" role="button" aria-pressed="false" aria-label="{{ p.name }}: show research focus, papers and honors" data-author="{{ p.author }}">
+        <div class="mt-face mt-front">
         {% assign nm = p.name | remove: "." | split: " " %}<div class="mt-avatar" aria-hidden="true">{{ nm.first | slice: 0 }}{{ nm.last | slice: 0 }}</div>
         <div>
           <div class="mt-name">{{ p.name }}</div>
@@ -58,6 +59,18 @@ description: ""
           <div class="mt-sub2">{{ p.place }}</div>
           {% if p.honors %}<a class="mt-hbadge" href="#honors-{{ forloop.index }}">{{ p.honors.size }} honors and awards</a>{% endif %}
         </div>
+      </div>
+        <div class="mt-face mt-back" aria-hidden="true">
+          <div class="mt-bk-name">{{ p.name }}</div>
+          <div class="mt-bk-h">Research focus</div><p class="mt-bk-focus">{% if p.focus %}{{ p.focus }}{% else %}Recently joined the SPEED Lab at {{ p.place }}.{% endif %}</p>
+          <div class="mt-bk-stats">
+            <span class="mt-bk-papers" hidden><b>0</b> papers</span>
+            {% if p.honors %}<span><b>{{ p.honors.size }}</b> honors</span>{% endif %}
+          </div>
+          <ul class="mt-bk-list"></ul>
+          {% if p.honors %}<div class="mt-bk-hon"><i class="fa-solid fa-trophy" aria-hidden="true"></i>{{ p.honors[0].title }}</div>{% endif %}
+        </div>
+        <span class="mt-fliphint" aria-hidden="true"><i class="fa-solid fa-rotate"></i></span>
       </div>
       {% endfor %}
     </div>

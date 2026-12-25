@@ -51,6 +51,7 @@
       }
     );
   }
+  if (root.classList.contains("mt")) flipCards();
   if (root.classList.contains("ts")) {
     ["fa-layer-group", "fa-crown", "fa-microphone", "fa-magnifying-glass", "fa-scale-balanced", "fa-newspaper"].forEach(function (c, i) {
       var t = root.querySelectorAll(".ts-tab")[i];
@@ -110,6 +111,58 @@
         el.classList.add("is-in");
       });
   });
+
+  function flipCards() {
+    var cards = [].slice.call(root.querySelectorAll(".mt-flip"));
+    if (!cards.length) return;
+    cards.forEach(function (c) {
+      function flip(on) {
+        c.classList.toggle("is-flipped", on);
+        c.setAttribute("aria-pressed", on);
+        c.querySelector(".mt-back").setAttribute("aria-hidden", !on);
+      }
+      c.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        flip(!c.classList.contains("is-flipped"));
+      });
+      c.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flip(!c.classList.contains("is-flipped"));
+        }
+      });
+    });
+    // Paper counts and the two newest titles, read from the Publications page
+    fetch("/publications/")
+      .then(function (r) {
+        return r.text();
+      })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var entries = [].slice.call(doc.querySelectorAll("ol.bibliography > li"));
+        cards.forEach(function (c) {
+          var key = (c.dataset.author || "").toLowerCase();
+          if (!key) return;
+          var mine = entries.filter(function (li) {
+            var a = li.querySelector(".author");
+            return a && a.textContent.toLowerCase().indexOf(key) > -1;
+          });
+          c.querySelector(".mt-bk-papers b").textContent = mine.length;
+          c.querySelector(".mt-bk-papers").hidden = !mine.length;
+          c.querySelector(".mt-bk-list").innerHTML = mine
+            .slice(0, 2)
+            .map(function (li) {
+              var t = (li.querySelector(".title") || {}).textContent || "",
+                ab = li.querySelector("abbr.badge");
+              t = t.trim();
+              if (t.length > 70) t = t.slice(0, 68).replace(/\s+\S*$/, "") + "…";
+              return "<li>" + (ab ? "<em>" + ab.textContent.trim() + "</em> " : "") + t.replace(/[<>&]/g, "") + "</li>";
+            })
+            .join("");
+        });
+      })
+      .catch(function () {});
+  }
 
   function teaching() {
     var ICONS = ["fa-brain", "fa-chart-line", "fa-sitemap", "fa-wand-magic-sparkles", "fa-comments"];

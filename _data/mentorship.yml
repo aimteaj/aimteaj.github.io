@@ -44,6 +44,8 @@ spotlight:
 phd:
   - name: "Md Zarif Hossain"
     role: "Ph.D. Candidate"
+    focus: "LLMs and AI security, with a focus on robustness and hallucination in large vision-language models."
+    author: "Zarif"
     place: "Florida Atlantic University"
     honors:
       - year: "2026"
@@ -76,6 +78,8 @@ phd:
         detail: "As General Secretary of the Bangladeshi Student Association at SIU, led initiatives that earned the organization this award."
   - name: "Awal Ahmed Fime"
     role: "Ph.D. Student"
+    focus: "Multimodal AI, with a focus on reliable and robust vision-language models."
+    author: "Fime"
     place: "Florida Atlantic University"
     honors:
       - year: "2026"
@@ -88,9 +92,12 @@ phd:
         detail: "Recognized by the Department of Electrical Engineering & Computer Science at Florida Atlantic University."
   - name: "Muftiqur Rahman Agni"
     role: "Ph.D. Student"
+    focus: "Single-image dynamic 3D reconstruction (One Frame, Moving Worlds)."
+    author: "Muftiqur"
     place: "Florida Atlantic University"
   - name: "Md. Sunzidul Islam"
     role: "Ph.D. Student"
+    author: "Sunzidul"
     place: "Florida Atlantic University"
 
 senior_design:
