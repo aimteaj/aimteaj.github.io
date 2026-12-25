@@ -66,36 +66,6 @@ html[data-theme="dark"] .pv-stat b {
 }
 
 /* insights */
-.pv-insights {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 0.8rem;
-  margin-bottom: 0.9rem;
-}
-.pv-card {
-  padding: 1rem 1.1rem;
-  border-radius: 14px;
-  border: 1px solid var(--global-divider-color);
-  background: var(--global-card-bg-color);
-}
-.pv-card-h {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.4rem 0.8rem;
-  margin-bottom: 0.6rem;
-}
-.pv-card-h h2 {
-  margin: 0;
-  font-size: 0.98rem;
-  font-weight: 800;
-  color: var(--global-text-color);
-}
-.pv-hint {
-  font-size: 0.74rem;
-  color: var(--global-text-color-light);
-}
 .pv-legend {
   display: flex;
   flex-wrap: wrap;
@@ -816,9 +786,6 @@ html[data-theme="dark"] .pv .publications .pub-note.is-top {
 @media (max-width: 860px) {
   .pv-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .pv-insights {
-    grid-template-columns: 1fr;
   }
   .pv .publications.is-grid ol.bibliography {
     grid-template-columns: 1fr;
