@@ -270,6 +270,8 @@ jekyll-minifier:
       "assets/css/ri.css",
       "assets/js/home-plus.js",
       "assets/css/home-plus.css",
+      "assets/js/mentor-tree.js",
+      "assets/css/mentor-tree.css",
     ]
 
 # -----------------------------------------------------------------------------

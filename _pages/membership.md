@@ -30,6 +30,50 @@ description: ""
     </div>
   </section>
 
+  <section class="lt" aria-label="Lab family tree">
+    <h2 class="pp-h">Lab family tree <span class="lt-sub">current students and alumni</span></h2>
+    <div class="lt-bar">
+      <div class="lt-chips" role="group" aria-label="Show">
+        <button type="button" class="lt-chip is-on" data-show="current" aria-pressed="true"><i class="lt-dot lt-dot--cur"></i>Current</button>
+        <button type="button" class="lt-chip is-on" data-show="alumni" aria-pressed="true"><i class="lt-dot lt-dot--alu"></i>Alumni</button>
+      </div>
+      <label class="lt-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="Find a student" aria-label="Find a student in the tree"></label>
+      <div class="lt-btns">
+        <button type="button" class="lt-btn" data-act="expand" title="Open every branch"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span>Expand all</span></button>
+        <button type="button" class="lt-btn" data-act="reset" title="Reset zoom"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i><span>Reset view</span></button>
+      </div>
+    </div>
+    <div class="lt-stage">
+      <svg class="lt-svg" role="img" aria-label="Radial tree of Ahmed Imteaj's current and former students"></svg>
+      <div class="lt-card" hidden></div>
+      <div class="lt-tip" hidden></div>
+      <p class="lt-help"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Select a branch to fold it, a student for details. Scroll or pinch to zoom, drag to move.</p>
+    </div>
+    {% assign root_honors = 0 %}
+    <script type="application/json" id="lt-data">
+    {
+      "name": "Ahmed Imteaj",
+      "groups": [
+        {"key": "phd", "name": "Ph.D.", "icon": "fa-user-graduate", "color": "#6d28d9", "people": [
+          {% for p in m.phd %}{"name": {{ p.name | jsonify }}, "role": {{ p.role | jsonify }}, "place": {{ p.place | jsonify }}, "focus": {{ p.focus | default: "" | jsonify }}, "honors": {% if p.honors %}{{ p.honors.size }}{% else %}0{% endif %}, "top": {% if p.honors %}{{ p.honors[0].title | jsonify }}{% else %}""{% endif %}, "status": "current"}{% unless forloop.last %},{% endunless %}{% endfor %}
+        ]},
+        {"key": "senior", "name": "Senior Design", "icon": "fa-screwdriver-wrench", "color": "#0e7490", "teams": [
+          {% for t in m.senior_design %}{"name": {{ t.short | jsonify }}, "title": {{ t.title | jsonify }}, "period": {{ t.period | jsonify }}, "award": {{ t.award | default: "" | jsonify }}, "people": [{% for st in t.students %}{"name": {{ st | jsonify }}, "role": "Senior Design student", "place": "Florida Atlantic University", "status": "alumni"}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}
+        ]},
+        {"key": "ms", "name": "Master's", "icon": "fa-graduation-cap", "color": "#1d4ed8", "people": [
+          {% for p in m.masters %}{"name": {{ p.name | jsonify }}, "role": "Master's thesis or project (graduated)", "focus": {{ p.topic | jsonify }}, "status": "alumni"}{% unless forloop.last %},{% endunless %}{% endfor %}
+        ]},
+        {"key": "ug", "name": "Undergraduate", "icon": "fa-flask", "color": "#15803d", "people": [
+          {% for p in m.undergrad %}{"name": {{ p.name | jsonify }}, "role": "Undergraduate researcher", "focus": {{ p.topic | jsonify }}, "status": {% if p.topic contains "Alumnus" or p.topic contains "Alumna" %}"alumni"{% else %}"current"{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}
+        ]},
+        {"key": "prog", "name": "REU / RET", "icon": "fa-people-group", "color": "#be185d", "teams": [
+          {% assign progs = m.programs | where_exp: "x", "x.people" %}{% for t in progs %}{"name": {{ t.title | remove: " Site Mentor" | jsonify }}, "title": {{ t.title | jsonify }}, "period": {{ t.note | jsonify }}, "people": [{% for st in t.people %}{"name": {{ st | jsonify }}, "role": {{ t.note | jsonify }}, "status": "alumni"}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}
+        ]}
+      ]
+    }
+    </script>
+  </section>
+
   <div class="mt-tabs" role="tablist" aria-label="Filter mentees by group">
     <button class="mt-tab is-on" role="tab" aria-selected="true" data-f="all"><span class="mt-n">All</span><span class="mt-l">groups</span></button>
     <button class="mt-tab" role="tab" aria-selected="false" data-f="phd"><span class="mt-n">{{ m.phd.size }}</span><span class="mt-l">Ph.D.</span></button>
@@ -300,3 +344,7 @@ html[data-theme="dark"] .mt-award { color: #facc15; }
   if (start) start.click();
 })();
 </script>
+
+<link rel="stylesheet" href="{{ '/assets/css/mentor-tree.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script defer src="https://cdn.jsdelivr.net/npm/d3@{{ site.third_party_libraries.d3.version }}/dist/d3.min.js" integrity="{{ site.third_party_libraries.d3.integrity.js }}" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/mentor-tree.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
