@@ -10,41 +10,18 @@ nav_order: 2
 
 <div class="research-highlights-page">
 
-  {% assign lab = site.data.lab_projects %}
+{% assign lab = site.data.lab_projects %}
 
-  <!-- ===== Selected Research: Our latest work, in motion (mirrored from speedlab.network) ===== -->
-  <section class="lab-section">
-    <div class="lab-eyebrow">Selected Research</div>
-    <h2 class="lab-title">Our latest work, <em>in motion</em></h2>
-
-    <div class="teaser-grid">
-      {% for t in lab.latest %}
-      <article class="teaser-card">
-        <div class="teaser-media">
-          <video class="teaser-video" muted loop playsinline controls preload="none"
-                 poster="{{ site.baseurl }}/assets/img/lab-projects/{{ t.poster }}">
-            <source src="{{ site.baseurl }}/assets/video/{{ t.video }}" type="video/mp4">
-          </video>
-        </div>
-        <div class="teaser-body">
-          <div class="teaser-meta">
-            <span class="teaser-short">{{ t.short }}</span>
-            <span class="teaser-venue">{{ t.venue }}</span>
-          </div>
-          <h3 class="teaser-title">{{ t.title }}</h3>
-          <p class="teaser-subtitle">{{ t.subtitle }}</p>
-          <p class="teaser-desc">{{ t.description }}</p>
-          <div class="teaser-tags">
-            {% for tag in t.tags %}<span class="teaser-tag">{{ tag }}</span>{% endfor %}
-          </div>
-          {% if t.link != "" %}
-          <a href="{{ t.link }}" class="rh-btn teaser-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas {% if t.link_label == "Paper" %}fa-file-pdf{% else %}fa-globe{% endif %}"></i><span>{{ t.link_label | default: "Project Page" }}</span>
-          </a>
-          {% endif %}
-        </div>
-      </article>
-      {% endfor %}
+  <!-- ===== Projects: mirrored from the SPEED Lab Projects page (speedlab.network/projects) ===== -->
+  <section class="lab-section lab-section--projects">
+    <div class="lp-head">
+      <div class="lab-eyebrow">Research</div>
+      <h2 class="lab-title">Projects</h2>
+      <p class="lab-lead">Project pages for some of our recent and ongoing works.</p>
+    </div>
+    <div class="lp">
+      <div id="lab-projects-root"></div>
+      <noscript><p>Turn on JavaScript to see the project pages, or visit <a href="https://speedlab.network/projects">speedlab.network/projects</a>.</p></noscript>
     </div>
   </section>
 
@@ -85,6 +62,7 @@ nav_order: 2
       </article>
       {% endfor %}
     </div>
+
   </section>
 
 </div>
@@ -597,39 +575,6 @@ html[data-theme="dark"] .status-pill { color: #86efac; }
 }
 </style>
 
-<script>
-  // Only the first teaser plays on its own (muted, while on screen). Every other
-  // video waits for the visitor to press play, and starting one pauses the rest,
-  // so at most one video decodes at a time.
-  (function () {
-    var vids = Array.prototype.slice.call(document.querySelectorAll(".teaser-video"));
-    if (!vids.length) return;
-    vids.forEach(function (v) { v.removeAttribute("autoplay"); v.preload = "none"; });
-
-    // one video at a time
-    vids.forEach(function (v) {
-      v.addEventListener("play", function () {
-        vids.forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
-      });
-    });
-
-    var first = vids[0], userPaused = false, userPlayedOther = false;
-    first.addEventListener("pause", function () { if (first._auto !== true) userPaused = true; first._auto = false; });
-    vids.slice(1).forEach(function (v) { v.addEventListener("play", function () { userPlayedOther = true; }); });
-
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) return;
-    first.preload = "metadata";
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          if (userPaused || userPlayedOther) return;
-          first.muted = true;
-          var p = first.play(); if (p && p.catch) p.catch(function () {});
-        } else if (!first.paused) {
-          first._auto = true; first.pause();
-        }
-      });
-    }, { threshold: 0.35 }).observe(first);
-  })();
-</script>
+<link rel="stylesheet" href="{{ '/assets/lab-projects/lab-projects.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/lab-projects/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script defer src="{{ '/assets/lab-projects/lab-projects.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
