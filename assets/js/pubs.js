@@ -272,20 +272,22 @@
     nLatest = items.filter(function (it) {
       return it.year === latest;
     }).length;
-  $(".pv-stats").innerHTML =
-    [
-      [items.length, "publications since " + years[0]],
-      [nLatest, "papers in " + latest],
-      [nA, "at CORE A* venues"],
-      [Object.keys(venues).length, "distinct venues"],
-    ]
-      .map(function (s) {
-        return '<div class="pv-stat"><b data-to="' + s[0] + '">' + s[0] + "</b><span>" + s[1] + "</span></div>";
-      })
-      .join("") + (nQ ? "" : "");
+  if ($(".pv-stats"))
+    $(".pv-stats").innerHTML =
+      [
+        [items.length, "publications since " + years[0]],
+        [nLatest, "papers in " + latest],
+        [nA, "at CORE A* venues"],
+        [Object.keys(venues).length, "distinct venues"],
+      ]
+        .map(function (s) {
+          return '<div class="pv-stat"><b data-to="' + s[0] + '">' + s[0] + "</b><span>" + s[1] + "</span></div>";
+        })
+        .join("") + (nQ ? "" : "");
 
   // ---------- year chart
   function chart() {
+    if (!$(".pv-chart")) return;
     var max = 0,
       rows = years.map(function (y) {
         var o = { y: y, n: 0 };
@@ -355,6 +357,7 @@
   }
   // ---------- venue cloud
   function cloud() {
+    if (!$(".pv-venues")) return;
     var vs = Object.keys(venues).sort(function (a, b) {
       return venues[b] - venues[a] || a.localeCompare(b);
     });

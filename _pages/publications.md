@@ -9,18 +9,6 @@ nav_order: 3
 ---
 
 <div class="pv">
-  <section class="pv-stats" aria-label="At a glance"></section>
-
-  <section class="pv-insights" aria-label="Explore">
-    <div class="pv-card">
-      <div class="pv-card-h"><h2>Papers per year</h2><span class="pv-legend"></span></div>
-      <div class="pv-chart" role="group" aria-label="Papers per year; select a bar to filter"></div>
-    </div>
-    <div class="pv-card">
-      <div class="pv-card-h"><h2>Where we publish</h2><span class="pv-hint">Select a venue to filter</span></div>
-      <div class="pv-venues" role="group" aria-label="Venues"></div>
-    </div>
-  </section>
 
   <section class="pv-topics-wrap" aria-label="Research themes">
     <div class="pv-topics" role="group" aria-label="Filter by research theme"></div>
