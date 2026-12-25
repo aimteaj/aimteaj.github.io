@@ -107,7 +107,8 @@ description: ""
         </table>
       </div>
       <div class="ga-links">
-        <a href="https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR250393" target="_blank" rel="noopener">View project details</a>
+        <a href="https://speedlab-git.github.io/Armor-Hal/" target="_blank" rel="noopener">View project details</a>
+        <a href="https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR250393" target="_blank" rel="noopener">Award details</a>
       </div>
     </div>
 
