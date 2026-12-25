@@ -35,9 +35,9 @@ phd:
   - name: "Muftiqur Rahman Agni"
     role: "Ph.D. Student"
     place: "Florida Atlantic University"
-  - name: "Ebrahim (Nima) Maghsoudlou"
-    role: "Ph.D. Student, co-advised"
-    place: "Southern Illinois University Carbondale"
+  - name: "Md. Sunzidul Islam"
+    role: "Ph.D. Student"
+    place: "Florida Atlantic University"
 
 senior_design:
   - title: "SmartDiet: A Multimodal Vision-Language Framework for Intelligent Nutrition Tracking and Personalized Dietary Recommendations"
