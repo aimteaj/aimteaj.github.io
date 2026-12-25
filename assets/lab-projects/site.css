@@ -119,3 +119,101 @@ html[data-theme="dark"] .lp .project-btn--primary {
 .lab-section--projects .lp-head {
   margin-bottom: 0.2rem;
 }
+
+/* Placeholder shown until the projects section has loaded, so the page does not jump. */
+.lp-skel {
+  padding: 4px 0 24px;
+}
+.lp-skel i,
+.lp-skel b {
+  display: block;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.14) 0%, rgba(148, 163, 184, 0.28) 50%, rgba(148, 163, 184, 0.14) 100%);
+  background-size: 200% 100%;
+  animation: lpShimmer 1.4s ease-in-out infinite;
+}
+.lp-skel-reel {
+  display: flex;
+  gap: 16px;
+  overflow: hidden;
+  padding: 18px 0;
+}
+.lp-skel-reel i {
+  flex: 0 0 270px;
+  height: 70px;
+}
+.lp-skel-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 14px 0 40px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+.lp-skel-chips i {
+  width: 120px;
+  height: 32px;
+  border-radius: 999px;
+}
+.lp-skel-row {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 44px;
+  padding: 28px;
+  margin: 0 0 28px 260px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 28px;
+}
+.lp-skel-row b {
+  height: 300px;
+  border-radius: 18px;
+}
+.lp-skel-row span {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+}
+.lp-skel-row span i {
+  height: 18px;
+}
+.lp-skel-row span i:nth-child(1) {
+  width: 40%;
+  height: 24px;
+}
+.lp-skel-row span i:nth-child(2) {
+  width: 55%;
+  height: 44px;
+}
+.lp-skel-row span i:nth-child(3) {
+  width: 90%;
+  height: 60px;
+}
+.lp-skel-row span i:nth-child(4) {
+  width: 45%;
+  height: 36px;
+  border-radius: 999px;
+}
+@keyframes lpShimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@media (max-width: 900px) {
+  .lp-skel-row {
+    grid-template-columns: 1fr;
+    margin-left: 0;
+    gap: 18px;
+  }
+  .lp-skel-row b {
+    height: 200px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-skel i,
+  .lp-skel b {
+    animation: none;
+  }
+}
