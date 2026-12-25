@@ -1,0 +1,295 @@
+/* Research interests orbit beside the home-page bio */
+.hm-biowrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 2.2rem;
+  align-items: start;
+}
+.hm-biowrap .hm-bio {
+  max-width: none;
+}
+.ri {
+  margin-top: 1.6rem;
+  position: sticky;
+  top: 76px;
+}
+.ri-h {
+  margin: 0 0 0.4rem;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #7c3aed, #2563eb, #db2777);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ri-orbit {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin: 0 auto;
+}
+.ri-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.ri-ring--1 {
+  inset: 26px;
+  border: 1.5px dashed color-mix(in srgb, var(--global-text-color) 16%, transparent);
+}
+.ri-ring--2 {
+  inset: 4px;
+  background: conic-gradient(
+    from var(--ri-a, 0deg),
+    rgba(124, 58, 237, 0.18),
+    rgba(37, 99, 235, 0.05),
+    rgba(219, 39, 119, 0.18),
+    rgba(22, 163, 74, 0.06),
+    rgba(124, 58, 237, 0.18)
+  );
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%, #000 70%, transparent 71%);
+  mask: radial-gradient(circle, transparent 62%, #000 63%, #000 70%, transparent 71%);
+  animation: riGlow 14s linear infinite;
+}
+@property --ri-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes riGlow {
+  to {
+    --ri-a: 360deg;
+  }
+}
+.ri-spin {
+  position: absolute;
+  inset: 0;
+  animation: riSpin 60s linear infinite;
+}
+.ri-orbit:hover .ri-spin,
+.ri-orbit:focus-within .ri-spin,
+.ri-orbit:hover .ri-node i,
+.ri-orbit:focus-within .ri-node i {
+  animation-play-state: paused;
+}
+@keyframes riSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ri-node {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.15rem;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  box-shadow:
+    0 8px 18px color-mix(in srgb, var(--c1) 40%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+.ri-node i {
+  animation: riSpin 60s linear infinite reverse;
+  transition: transform 0.25s ease;
+}
+.ri-node::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--c1);
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.ri-node:hover,
+.ri-node.is-on {
+  filter: saturate(1.15) brightness(1.05);
+  box-shadow:
+    0 12px 26px color-mix(in srgb, var(--c1) 55%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.ri-node.is-on::after,
+.ri-node:hover::after {
+  opacity: 0.85;
+  transform: scale(1);
+}
+.ri-node.is-on::after {
+  animation: riPing 1.8s ease-out infinite;
+}
+@keyframes riPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+.ri-node:focus-visible {
+  outline: 3px solid var(--global-theme-color);
+  outline-offset: 4px;
+}
+.ri-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 168px;
+  height: 168px;
+  margin: -84px 0 0 -84px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.9rem;
+  text-align: center;
+  background: radial-gradient(
+    circle at 30% 25%,
+    color-mix(in srgb, var(--rc1, #7c3aed) 16%, var(--global-card-bg-color)),
+    var(--global-card-bg-color) 70%
+  );
+  border: 1px solid color-mix(in srgb, var(--rc1, #7c3aed) 35%, var(--global-divider-color));
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--rc1, #7c3aed) 22%, transparent);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+.ri-core-ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, var(--rc1, #7c3aed), var(--rc2, #4f46e5));
+}
+.ri-core-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--global-text-color);
+}
+.ri-core-desc {
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: var(--global-text-color-light);
+}
+.ri-core.is-swap > * {
+  animation: riFade 0.4s ease;
+}
+@keyframes riFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ri-tip {
+  margin: 0.3rem 0 0;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--global-text-color-light);
+}
+
+@media (max-width: 980px) {
+  .hm-biowrap {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .ri {
+    position: static;
+    margin-top: 0.4rem;
+  }
+  .ri-h {
+    text-align: left;
+  }
+}
+/* Phones: a grid of tiles instead of the orbit */
+@media (max-width: 560px) {
+  .ri-orbit {
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.7rem;
+  }
+  .ri-ring,
+  .ri-tip {
+    display: none;
+  }
+  .ri-spin {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+    justify-items: center;
+    animation: none;
+    transform: none !important;
+  }
+  .ri-node {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: 0;
+    transform: none !important;
+  }
+  .ri-node i {
+    animation: none;
+  }
+  .ri-core {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border-radius: 14px;
+    align-items: flex-start;
+    text-align: left;
+    padding: 0.8rem 0.9rem;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 0.7rem;
+  }
+  .ri-core-ic {
+    grid-row: 1 / 3;
+  }
+  .ri-core-name {
+    font-size: 0.88rem;
+  }
+  .ri-core-desc {
+    font-size: 0.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ri-spin,
+  .ri-node i,
+  .ri-ring--2,
+  .ri-node.is-on::after {
+    animation: none !important;
+  }
+}

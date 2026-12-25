@@ -42,7 +42,104 @@ layout: default
     </div>
   </header>
 
-  <div class="hm-bio">{{ content }}</div>
+  <div class="hm-biowrap">
+    <div class="hm-bio">{{ content }}</div>
+    <aside class="ri" aria-label="Research interests">
+      <h2 class="ri-h">Research interests</h2>
+      <div class="ri-orbit">
+        <span class="ri-ring ri-ring--1" aria-hidden="true"></span>
+        <span class="ri-ring ri-ring--2" aria-hidden="true"></span>
+        <div class="ri-spin">
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#7c3aed;--c2:#4f46e5"
+            data-t="vlm"
+            data-name="Large Vision-Language Models and Generative AI"
+            data-desc="Multimodal models that see, read, reason and generate."
+          >
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#db2777;--c2:#e11d48"
+            data-t="trust"
+            data-name="AI Safety, Alignment and Trustworthy AI"
+            data-desc="Making AI reliable, robust and aligned with human intent."
+          >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#ea580c;--c2:#d97706"
+            data-t="robust"
+            data-name="Control and Dynamics of Foundation Models"
+            data-desc="Understanding and steering how foundation models behave."
+          >
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#0d9488;--c2:#059669"
+            data-t="fl"
+            data-name="Edge, Federated and Distributed AI"
+            data-desc="Private, efficient learning across many devices."
+          >
+            <i class="fa-solid fa-circle-nodes" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#2563eb;--c2:#0891b2"
+            data-t="cv"
+            data-name="Computer Vision and 3D/4D Reconstruction"
+            data-desc="Reconstructing and understanding scenes in 3D and over time."
+          >
+            <i class="fa-solid fa-cube" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#9333ea;--c2:#c026d3"
+            data-t="trust"
+            data-name="Agentic AI"
+            data-desc="AI agents that plan, act and collaborate safely."
+          >
+            <i class="fa-solid fa-robot" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#0284c7;--c2:#6366f1"
+            data-t="quantum"
+            data-name="Quantum AI"
+            data-desc="Quantum machine learning and quantum-safe intelligence."
+          >
+            <i class="fa-solid fa-atom" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#16a34a;--c2:#65a30d"
+            data-t="apps"
+            data-name="AI for the Physical World"
+            data-desc="Smart cities, environmental intelligence, autonomous vehicles, underwater monitoring, healthcare and critical infrastructure."
+          >
+            <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="ri-core" aria-live="polite">
+          <span class="ri-core-ic" aria-hidden="true"><i class="fa-solid fa-eye"></i></span>
+          <b class="ri-core-name">Large Vision-Language Models and Generative AI</b>
+          <span class="ri-core-desc">Multimodal models that see, read, reason and generate.</span>
+        </div>
+      </div>
+      <p class="ri-tip">Point at a domain to learn more, or select it to see related papers.</p>
+    </aside>
+  </div>
 
   <nav class="hm-jump" aria-label="On this page">
     <a href="#hm-highlights"><i class="fa-solid fa-trophy" aria-hidden="true"></i>2026 highlights</a>
@@ -251,6 +348,8 @@ layout: default
   </section>
 </div>
 
+<link rel="stylesheet" href="{{ '/assets/css/ri.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script defer src="{{ '/assets/js/ri.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <style>
   .hm [hidden] {
     display: none !important;

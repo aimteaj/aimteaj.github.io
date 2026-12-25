@@ -266,6 +266,8 @@ jekyll-minifier:
       "assets/css/pages-plus.css",
       "assets/js/pubs.js",
       "assets/css/pubs.css",
+      "assets/js/ri.js",
+      "assets/css/ri.css",
     ]
 
 # -----------------------------------------------------------------------------
