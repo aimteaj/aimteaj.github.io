@@ -21,7 +21,7 @@ description: ""
         <span class="pp-ic" aria-hidden="true"><i class="fa-solid {{ x.icon }}"></i></span>
         <div>
           <div class="pp-meta"><span class="pp-kind">{{ x.kind }}</span><span>{{ x.when }}</span></div>
-          {% if x.link %}<a class="pp-who" href="{{ x.link }}" target="_blank" rel="noopener">{{ x.who }}</a>{% else %}<span class="pp-who">{{ x.who }}</span>{% endif %}
+          {% if x.links %}<span class="pp-who">{% for l in x.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% unless forloop.last %} and {% endunless %}{% endfor %}</span>{% elsif x.link %}<a class="pp-who" href="{{ x.link }}" target="_blank" rel="noopener">{{ x.who }}</a>{% else %}<span class="pp-who">{{ x.who }}</span>{% endif %}
           <p class="pp-title">{{ x.title }}</p>
           <p class="pp-detail">{{ x.detail }}</p>
         </div>

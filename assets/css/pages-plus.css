@@ -786,3 +786,9 @@ html[data-theme="dark"] .tc-awardyear {
     animation: none;
   }
 }
+.pp-who a {
+  color: var(--global-text-color);
+}
+.pp-who a:hover {
+  color: var(--cc);
+}

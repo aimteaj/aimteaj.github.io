@@ -62,7 +62,6 @@ nav_order: 8
 
   <p class="cx-credit">
     Data from <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccf-deadlines</a> (MIT License), refreshed weekly. Ranks are CORE and CCF. <span class="cx-updated"></span>.
-    Layout inspired by the <a href="https://trustcps.eu/cs_conference_explorer.html" target="_blank" rel="noopener">TrustCPS CS Conference Explorer</a>.
     Dates can change, so always confirm on the official conference website.
   </p>
 
