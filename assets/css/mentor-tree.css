@@ -1,0 +1,420 @@
+/* Lab family tree (Mentorship page) */
+.lt {
+  margin: 0.4rem 0 1.8rem;
+}
+.lt [hidden] {
+  display: none !important;
+}
+.lt-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--global-text-color-light);
+}
+.lt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.lt-chips {
+  display: flex;
+  gap: 0.4rem;
+}
+.lt-chip {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--global-divider-color);
+  color: var(--global-text-color-light);
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.lt-chip.is-on {
+  color: var(--global-text-color);
+  border-color: var(--global-theme-color);
+  background: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
+}
+.lt-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.lt-dot--cur {
+  background: linear-gradient(135deg, #6d28d9, #1d4ed8);
+}
+.lt-dot--alu {
+  border: 2px solid #6d28d9;
+  box-sizing: border-box;
+}
+.lt-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1;
+  min-width: 180px;
+  margin: 0;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--global-divider-color);
+  color: var(--global-text-color-light);
+}
+.lt-search:focus-within {
+  border-color: var(--global-theme-color);
+  color: var(--global-theme-color);
+}
+.lt-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--global-text-color);
+}
+.lt-btns {
+  display: flex;
+  gap: 0.4rem;
+}
+.lt-btn {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.36rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--global-divider-color);
+  color: var(--global-text-color);
+}
+.lt-btn:hover {
+  border-color: var(--global-theme-color);
+  color: var(--global-theme-color);
+}
+.lt-chip:focus-visible,
+.lt-btn:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+.lt-stage {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid var(--global-divider-color);
+  overflow: hidden;
+  background: radial-gradient(60% 60% at 50% 50%, rgba(109, 40, 217, 0.07), transparent 70%), var(--global-card-bg-color);
+}
+.lt-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 0.92;
+  cursor: grab;
+  touch-action: none;
+}
+.lt-svg:active {
+  cursor: grabbing;
+}
+.lt-rings circle {
+  fill: none;
+  stroke: var(--global-divider-color);
+  stroke-dasharray: 3 6;
+  opacity: 0.7;
+}
+.lt-link {
+  fill: none;
+  stroke-width: 1.6;
+  transition:
+    stroke-opacity 0.2s ease,
+    stroke-width 0.2s ease;
+}
+.lt-link.is-hot {
+  stroke-opacity: 1 !important;
+  stroke-width: 3;
+}
+.lt-link.is-dim {
+  stroke-opacity: 0.1 !important;
+}
+.lt-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s ease;
+}
+.lt-node.is-dim {
+  opacity: 0.25 !important;
+}
+.lt-node circle {
+  transition: transform 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.lt-node:hover circle,
+.lt-node:focus circle {
+  transform: scale(1.18);
+}
+.lt-node:focus-visible circle {
+  stroke: var(--global-theme-color);
+  stroke-width: 3px;
+}
+.lt-halo {
+  fill: rgba(109, 40, 217, 0.15);
+  animation: ltPulse 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes ltPulse {
+  50% {
+    transform: scale(1.18);
+    opacity: 0.4;
+  }
+}
+.lt-rootname {
+  fill: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.lt-gcount {
+  fill: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.lt-glabel {
+  fill: var(--global-text-color);
+  font-size: 12px;
+  font-weight: 800;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--global-card-bg-color);
+  stroke-width: 4px;
+  pointer-events: none;
+}
+.lt-tcount {
+  font-size: 11px;
+  font-weight: 800;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.lt-ini {
+  font-size: 9px;
+  font-weight: 800;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.lt-plabel {
+  fill: var(--global-text-color);
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--global-card-bg-color);
+  stroke-width: 3px;
+}
+.lt-node.is-hot .lt-plabel {
+  font-weight: 800;
+  fill: var(--global-text-color);
+}
+.lt-star {
+  fill: #eab308;
+  font-size: 11px;
+  pointer-events: none;
+}
+.lt-node.is-match circle {
+  stroke: #db2777;
+  stroke-width: 3px;
+  animation: ltMatch 1.2s ease-in-out infinite;
+}
+@keyframes ltMatch {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+.lt-tip {
+  position: absolute;
+  z-index: 3;
+  max-width: 240px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.94);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+  pointer-events: none;
+}
+.lt-tip b {
+  display: block;
+  font-size: 0.82rem;
+}
+.lt-tip-st,
+.lt-tip-aw {
+  display: block;
+  margin-top: 0.2rem;
+  font-weight: 700;
+}
+.lt-tip-st.is-current {
+  color: #86efac;
+}
+.lt-tip-aw {
+  color: #fcd34d;
+}
+.lt-card {
+  --cc: #6d28d9;
+  position: absolute;
+  z-index: 4;
+  right: 14px;
+  top: 14px;
+  width: 270px;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--cc) 40%, var(--global-divider-color));
+  background: radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--cc) 14%, transparent), transparent 60%), var(--global-card-bg-color);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+  animation: ltIn 0.25s ease;
+}
+@keyframes ltIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.lt-x {
+  all: unset;
+  cursor: pointer;
+  position: absolute;
+  right: 0.55rem;
+  top: 0.35rem;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--global-text-color-light);
+}
+.lt-x:hover {
+  color: var(--global-text-color);
+}
+.lt-card-top {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  padding-right: 1rem;
+}
+.lt-card-top b {
+  display: block;
+  font-size: 1rem;
+  color: var(--global-text-color);
+}
+.lt-card-top span:not(.lt-av) {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
+}
+.lt-av {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #fff;
+  background: var(--cc);
+}
+.lt-av.is-alu {
+  background: transparent;
+  color: var(--cc);
+  border: 2px solid var(--cc);
+}
+.lt-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.6rem 0 0.4rem;
+}
+.lt-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  color: var(--cc);
+  background: color-mix(in srgb, var(--cc) 12%, transparent);
+}
+.lt-tag.is-current {
+  color: #15803d;
+  background: rgba(34, 197, 94, 0.14);
+}
+html[data-theme="dark"] .lt-tag {
+  color: color-mix(in srgb, var(--cc) 45%, #fff);
+}
+html[data-theme="dark"] .lt-tag.is-current {
+  color: #86efac;
+}
+.lt-focus {
+  margin: 0.3rem 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--global-text-color);
+}
+.lt-meta {
+  margin: 0.25rem 0 0;
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+  font-size: 0.78rem;
+  color: var(--global-text-color-light);
+}
+.lt-hon {
+  color: #a16207;
+  font-weight: 700;
+}
+html[data-theme="dark"] .lt-hon {
+  color: #facc15;
+}
+.lt-help {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--global-text-color-light);
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .lt-btn span {
+    display: none;
+  }
+  .lt-card {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: 10px;
+    width: auto;
+  }
+  .lt-help {
+    display: none;
+  }
+  .lt-svg {
+    aspect-ratio: 1 / 1.05;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lt-halo,
+  .lt-node.is-match circle {
+    animation: none;
+  }
+}
