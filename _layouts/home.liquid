@@ -2,371 +2,8 @@
 layout: default
 ---
 {% assign m = site.data.mentorship %}
-<div class="hm">
-  <!-- Header -->
-  <header class="hm-head">
-    <div class="hm-photo">
-      <span class="hm-ring" aria-hidden="true"></span>
-      {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-      {% include figure.liquid loading="eager" path=profile_image_path class="img-fluid" sizes="260px" alt="Ahmed Imteaj" cache_bust=true %}
-    </div>
-    <div class="hm-id">
-      <h1 class="hm-name">
-        {{ site.first_name }}
-        {{ site.last_name }}
-      </h1>
-      <p class="hm-tag" aria-label="Building AI that is trustworthy, robust, efficient and multimodal">
-        Building AI that is <span class="hm-rot" aria-hidden="true"><span class="hm-rot-w">trustworthy</span></span>
-      </p>
-      <div class="tk" aria-label="This month in the lab" data-conf="{{ '/assets/json/conferences.json' | relative_url }}" hidden>
-        <span class="tk-label"><i></i>This month in the lab</span>
-        <div class="tk-view"><div class="tk-track"></div></div>
-      </div>
-      <p class="hm-role">
-        Assistant Professor of Electrical Engineering and Computer Science<br>
-        <a href="https://www.fau.edu/" target="_blank" rel="noopener">Florida Atlantic University</a>, Boca Raton
-      </p>
-      <ul class="hm-aff">
-        <li>Founding Director, <a href="https://www.speedlab.network" target="_blank" rel="noopener">SPEED Lab</a></li>
-        <li>Faculty Fellow, <a href="https://www.fau.edu/smart/leadership/" target="_blank" rel="noopener">I-SMART</a></li>
-        <li>Senior Member, <a href="https://www.fau.edu/engineering/research/c2a2/people/" target="_blank" rel="noopener">CA-AI</a></li>
-      </ul>
-      <nav class="hm-links" aria-label="Contact and profiles">
-        <a class="hm-email" href="mailto:aimteaj@fau.edu" title="aimteaj@fau.edu"
-          ><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Email</span></a
-        >
-        <a href="https://scholar.google.com/citations?user=I5IZ4GQAAAAJ" target="_blank" rel="noopener"
-          ><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a
-        >
-        <a href="https://www.linkedin.com/in/ahmed-imteaj-a13343a3" target="_blank" rel="noopener"
-          ><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a
-        >
-        <a href="https://orcid.org/0000-0002-6975-3997" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="hm-biowrap">
-    <div class="hm-bio">{{ content }}</div>
-    <aside class="ri" aria-label="Research interests">
-      <h2 class="ri-h">Research interests</h2>
-      <div class="ri-orbit">
-        <span class="ri-ring ri-ring--1" aria-hidden="true"></span>
-        <span class="ri-ring ri-ring--2" aria-hidden="true"></span>
-        <div class="ri-spin">
-          <button
-            type="button"
-            class="ri-node"
-            style="--c1:#7c3aed;--c2:#4f46e5"
-            data-t="vlm"
-            data-name="Large Vision-Language Models and Generative AI"
-            data-desc="Multimodal models that see, read, reason and generate."
-          >
-            <i class="fa-solid fa-eye" aria-hidden="true"></i>
-          </button>
-          <button
-            type="button"
-            class="ri-node"
-            style="--c1:#db2777;--c2:#e11d48"
-            data-t="trust"
-            data-name="AI Safety, Alignment and Trustworthy AI"
-            data-desc="Making AI reliable, robust and aligned with human intent."
-          >
-            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-          </button>
-          <button
-            type="button"
-            class="ri-node"
-            style="--c1:#ea580c;--c2:#d97706"
-            data-t="robust"
-            data-name="Control and Dynamics of Foundation Models"
-            data-desc="Understanding and steering how foundation models behave."
-          >
-            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
-          </button>
-          <button
-            type="button"
-            class="ri-node"
-            style="--c1:#0d9488;--c2:#059669"
-            data-t="fl"
-            data-name="Edge, Federated and Distributed AI"
-            data-desc="Private, efficient learning across many devices."
-          >
-            <i class="fa-solid fa-circle-nodes" aria-hidden="true"></i>
-          </button>
-          <button
-            type="button"
-            class="ri-node"
-            style="--c1:#2563eb;--c2:#0891b2"
-            data-t="cv"
-            data-name="Computer Vision and 3D/4D Reconstruction"
-            data-desc="Reconstructing and understanding scenes in 3D and over time."
-          >
-            <i class="fa-solid fa-cube" aria-hidden="true"></i>
-          </button>
-          <button
-            type="button"
-            class="ri-node"
-            style="--c1:#9333ea;--c2:#c026d3"
-            data-t="trust"
-            data-name="Agentic AI"
-            data-desc="AI agents that plan, act and collaborate safely."
-          >
-            <i class="fa-solid fa-robot" aria-hidden="true"></i>
-          </button>
-          <button
-            type="button"
-            class="ri-node"
-            style="--c1:#0284c7;--c2:#6366f1"
-            data-t="quantum"
-            data-name="Quantum AI"
-            data-desc="Quantum machine learning and quantum-safe intelligence."
-          >
-            <i class="fa-solid fa-atom" aria-hidden="true"></i>
-          </button>
-          <button
-            type="button"
-            class="ri-node"
-            style="--c1:#16a34a;--c2:#65a30d"
-            data-t="apps"
-            data-name="AI for the Physical World"
-            data-desc="Smart cities, environmental intelligence, autonomous vehicles, underwater monitoring, healthcare and critical infrastructure."
-          >
-            <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
-          </button>
-        </div>
-        <div class="ri-core" aria-live="polite">
-          <span class="ri-core-ic" aria-hidden="true"><i class="fa-solid fa-eye"></i></span>
-          <b class="ri-core-name">Large Vision-Language Models and Generative AI</b>
-          <span class="ri-core-desc">Multimodal models that see, read, reason and generate.</span>
-        </div>
-      </div>
-      <p class="ri-tip">Point at a domain to learn more, or select it to see related papers.</p>
-    </aside>
-  </div>
-
-  <section class="vz" aria-label="SPEED Lab vision">
-    <span class="vz-mark" aria-hidden="true">“</span>
-    <p class="vz-line" aria-live="off"><span class="vz-text"></span><span class="vz-caret" aria-hidden="true"></span></p>
-    <ul class="vz-src" hidden>
-      <li>Making multimodal AI secure, robust and trustworthy, from the cloud to the edge.</li>
-      <li>Turning vision-language models into reliable tools for cities, oceans, roads and hospitals.</li>
-      <li>Training the next generation of researchers to build AI that people can trust.</li>
-    </ul>
-    <span class="vz-by">SPEED Lab vision</span>
-  </section>
-
-  <nav class="hm-jump" aria-label="On this page">
-    <a href="#hm-highlights"><i class="fa-solid fa-trophy" aria-hidden="true"></i>2026 highlights</a>
-    <a href="#hm-research"><i class="fa-solid fa-compass" aria-hidden="true"></i>Research</a>
-    <a href="#hm-news"><i class="fa-solid fa-bolt" aria-hidden="true"></i>News</a>
-    <a href="#hm-support"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Research support</a>
-  </nav>
-
-  <!-- 2026 highlights -->
-  {% assign hl = site.data.highlights_2026 %}
-  <section class="hm-sec hm-hl" id="hm-highlights">
-    <h2 class="hm-h2">2026 at top AI venues</h2>
-    {% assign n_astar = hl | where: 'rank', 'CORE A*' | size %}
-    {% assign n_q1 = hl | where: 'rank', 'Q1 Journal' | size %}
-    {% assign hl_venues = hl | map: 'venue' | uniq %}
-    <p class="hm-hl-sub">
-      <span class="hm-hl-big" data-count="{{ hl.size }}">{{ hl.size }}</span>
-      <span class="hm-hl-line"
-        ><strong>SPEED Lab papers in 2026</strong>, {{ n_astar }} of them at <strong class="hm-hl-astar">CORE A*</strong> venues and {{ n_q1 }} in
-        <strong class="hm-hl-q1">Q1 journals</strong>, across
-        <span class="hm-hl-vlist">
-          {%- for v in hl_venues -%}
-            {%- if v != 'arXiv' -%}
-              <span class="hm-hl-vn" data-v="{{ v }}">{{ v | remove: ' 2026' }}</span>
-            {% endif -%}
-          {%- endfor -%}
-        </span></span
-      >
-    </p>
-    <div class="hm-hl-filters" role="group" aria-label="Filter highlights by venue">
-      <button class="hm-hlf is-on" data-v="all" aria-pressed="true">All</button>
-      {% assign venues = hl | map: 'venue' | uniq %}
-      {% for v in venues -%}
-        <button class="hm-hlf" data-v="{{ v }}" aria-pressed="false">{{ v }}</button>
-      {%- endfor %}
-    </div>
-    <div class="hm-hl-grid">
-      {% for h in hl %}
-        <a class="hm-hl-card" data-v="{{ h.venue }}" href="{{ '/publications/' | relative_url }}#{{ h.key }}">
-          <span class="hm-hl-top">
-            <span class="hm-hl-venue">{{ h.venue }}</span>
-            <span class="hm-hl-badges"
-              ><span class="hm-hl-track">{{ h.track }}</span>
-              {%- if h.rank != '' -%}
-                <span class="hm-hl-rank">{{ h.rank }}</span>
-              {%- endif -%}
-            </span>
-          </span>
-          <span class="hm-hl-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ h.where }}</span>
-          <span class="hm-hl-meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ h.when }}</span>
-          <span class="hm-hl-title">{{ h.title }}</span>
-        </a>
-      {% endfor %}
-    </div>
-  </section>
-
-  <!-- Research interests explorer -->
-  <section class="hm-sec" id="hm-research">
-    <h2 class="hm-h2">Research</h2>
-    <div class="hm-explore">
-      <div class="hm-topics" role="tablist" aria-label="Research interests">
-        <button class="hm-topic is-on" role="tab" aria-selected="true" data-sel="1" data-t="sel">
-          <span class="hm-ti"><i class="fa-solid fa-star" aria-hidden="true"></i></span><span class="hm-tl-label">Selected publications</span
-          ><span class="hm-tc"></span>
-        </button>
-        <button class="hm-topic" role="tab" aria-selected="false" data-re="vision-language|vlm|lvlm|multimodal|clip|language model|llm" data-t="vlm">
-          <span class="hm-ti"><i class="fa-solid fa-eye" aria-hidden="true"></i></span
-          ><span class="hm-tl-label">Vision-language models and multimodal LLMs</span><span class="hm-tc"></span>
-        </button>
-        <button class="hm-topic" role="tab" aria-selected="false" data-re="federated" data-t="fl">
-          <span class="hm-ti"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i></span
-          ><span class="hm-tl-label">Federated learning for edge devices</span><span class="hm-tc"></span>
-        </button>
-        <button
-          class="hm-topic"
-          role="tab"
-          aria-selected="false"
-          data-re="secur|privacy|trust|attack|poison|jailbreak|intrusion|exploit"
-          data-t="trust"
-        >
-          <span class="hm-ti"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span
-          ><span class="hm-tl-label">Trustworthy AI, agentic AI and cybersecurity</span><span class="hm-tc"></span>
-        </button>
-        <button class="hm-topic" role="tab" aria-selected="false" data-re="robust|adversarial|hallucinat" data-t="robust">
-          <span class="hm-ti"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><span class="hm-tl-label">Robustness of VLMs and FL</span
-          ><span class="hm-tc"></span>
-        </button>
-        <button class="hm-topic" role="tab" aria-selected="false" data-re="quantum" data-t="quantum">
-          <span class="hm-ti"><i class="fa-solid fa-atom" aria-hidden="true"></i></span
-          ><span class="hm-tl-label">Quantum AI and post-quantum security</span><span class="hm-tc"></span>
-        </button>
-        <button class="hm-topic" role="tab" aria-selected="false" data-re="image|video|uav|drone|pose|skeleton|land cover|chart|scene" data-t="cv">
-          <span class="hm-ti"><i class="fa-solid fa-cube" aria-hidden="true"></i></span
-          ><span class="hm-tl-label">Computer vision, 3D models and digital twins</span><span class="hm-tc"></span>
-        </button>
-        <button
-          class="hm-topic"
-          role="tab"
-          aria-selected="false"
-          data-re="vehicle|driver|road|traffic|medical|health|wearable|stress|crime|surveillance|power|disaster|land cover"
-          data-t="apps"
-        >
-          <span class="hm-ti"><i class="fa-solid fa-city" aria-hidden="true"></i></span
-          ><span class="hm-tl-label">Applications: transportation, health, surveillance, infrastructure</span><span class="hm-tc"></span>
-        </button>
-      </div>
-      <div class="hm-papers" role="tabpanel" aria-live="polite">
-        <div class="hm-plist">{% bibliography --template bib_mini --group_by none %}</div>
-        <p class="hm-pnone" hidden>Ongoing work in the SPEED Lab. Publications in this area are on the way.</p>
-        <a class="hm-pall" href="{{ '/publications/' | relative_url }}">See all publications</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- News -->
-  {% assign news = site.news | reverse %}
-  <section class="hm-sec hm-news" id="hm-news">
-    <h2 class="hm-h2">
-      News <span class="hm-live" aria-hidden="true"><i></i>Latest</span>
-    </h2>
-
-    <div class="hm-spot" aria-roledescription="carousel" aria-label="Latest news" hidden>
-      <div class="hm-spot-track"></div>
-      <div class="hm-spot-ctl">
-        <button class="hm-spot-btn" type="button" data-d="-1" aria-label="Previous story">
-          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-        </button>
-        <div class="hm-spot-dots" role="tablist" aria-label="Choose a story"></div>
-        <button class="hm-spot-btn" type="button" data-d="1" aria-label="Next story">
-          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        </button>
-      </div>
-    </div>
-
-    <div class="hm-nbar">
-      <div class="hm-nf" role="group" aria-label="Filter news">
-        <button class="hm-nfb is-on" data-c="all" aria-pressed="true">All <span></span></button>
-        <button class="hm-nfb" data-c="paper" aria-pressed="false">
-          <i class="fa-solid fa-file-lines" aria-hidden="true"></i>Papers <span></span>
-        </button>
-        <button class="hm-nfb" data-c="grant" aria-pressed="false">
-          <i class="fa-solid fa-trophy" aria-hidden="true"></i>Grants and awards <span></span>
-        </button>
-        <button class="hm-nfb" data-c="student" aria-pressed="false">
-          <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Student success <span></span>
-        </button>
-        <button class="hm-nfb" data-c="talk" aria-pressed="false">
-          <i class="fa-solid fa-microphone" aria-hidden="true"></i>Talks and media <span></span>
-        </button>
-        <button class="hm-nfb" data-c="service" aria-pressed="false">
-          <i class="fa-solid fa-people-group" aria-hidden="true"></i>Service <span></span>
-        </button>
-      </div>
-      <label class="hm-nsearch"
-        ><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="Search news" aria-label="Search news"
-      ></label>
-    </div>
-    <p class="hm-nempty" hidden>No news matches that search.</p>
-
-    <div class="hm-tl">
-      {% for item in news %}
-        {% assign y = item.date | date: '%Y' %}
-        <article
-          class="hm-ni"
-          data-year="{{ y }}"
-          {% if item.spotlight %}
-            data-spot="1"
-          {% endif %}
-        >
-          <button class="hm-nh" type="button" aria-expanded="false">
-            <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d' }}</time>
-            <span class="hm-ncat"></span>
-            <span class="hm-nt"></span>
-            <span class="hm-nchev" aria-hidden="true"></span>
-          </button>
-          <div class="hm-ncw">
-            <div class="hm-nc">
-              {% if item.inline -%}
-                {{- item.content | emojify -}}
-              {%- else -%}
-                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
-              {%- endif %}
-            </div>
-          </div>
-        </article>
-      {% endfor %}
-    </div>
-    <button class="hm-more" type="button" hidden></button>
-  </section>
-
-  <!-- Research support -->
-  <section class="hm-sec" id="hm-support">
-    <h2 class="hm-h2">Research support</h2>
-    <div class="hm-sponsors">
-      {% for sp in site.data.sponsors %}
-        <a class="hm-sp" href="{{ '/grants-awards/' | relative_url }}" aria-label="{{ sp.name }}: {{ sp.funds }}">
-          <span class="hm-sp-logo"
-            ><img src="{{ '/assets/img/sponsors/' | append: sp.logo | relative_url }}" alt="{{ sp.name }}" loading="lazy"
-          ></span>
-          <span class="hm-sp-cap"
-            ><strong>{{ sp.name }}</strong>{{ sp.funds -}}
-          </span>
-        </a>
-      {% endfor %}
-    </div>
-  </section>
-</div>
-
 <link rel="stylesheet" href="{{ '/assets/css/home-plus.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<script defer src="{{ '/assets/js/home-plus.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <link rel="stylesheet" href="{{ '/assets/css/ri.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<script defer src="{{ '/assets/js/ri.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <style>
   .hm [hidden] {
     display: none !important;
@@ -1844,6 +1481,369 @@ layout: default
     }
   }
 </style>
+<div class="hm">
+  <!-- Header -->
+  <header class="hm-head">
+    <div class="hm-photo">
+      <span class="hm-ring" aria-hidden="true"></span>
+      {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+      {% include figure.liquid loading="eager" path=profile_image_path class="img-fluid" sizes="260px" alt="Ahmed Imteaj" cache_bust=true %}
+    </div>
+    <div class="hm-id">
+      <h1 class="hm-name">
+        {{ site.first_name }}
+        {{ site.last_name }}
+      </h1>
+      <p class="hm-tag" aria-label="Building AI that is trustworthy, robust, efficient and multimodal">
+        Building AI that is <span class="hm-rot" aria-hidden="true"><span class="hm-rot-w">trustworthy</span></span>
+      </p>
+      <div class="tk" aria-label="This month in the lab" data-conf="{{ '/assets/json/conferences.json' | relative_url }}" hidden>
+        <span class="tk-label"><i></i>This month in the lab</span>
+        <div class="tk-view"><div class="tk-track"></div></div>
+      </div>
+      <p class="hm-role">
+        Assistant Professor of Electrical Engineering and Computer Science<br>
+        <a href="https://www.fau.edu/" target="_blank" rel="noopener">Florida Atlantic University</a>, Boca Raton
+      </p>
+      <ul class="hm-aff">
+        <li>Founding Director, <a href="https://www.speedlab.network" target="_blank" rel="noopener">SPEED Lab</a></li>
+        <li>Faculty Fellow, <a href="https://www.fau.edu/smart/leadership/" target="_blank" rel="noopener">I-SMART</a></li>
+        <li>Senior Member, <a href="https://www.fau.edu/engineering/research/c2a2/people/" target="_blank" rel="noopener">CA-AI</a></li>
+      </ul>
+      <nav class="hm-links" aria-label="Contact and profiles">
+        <a class="hm-email" href="mailto:aimteaj@fau.edu" title="aimteaj@fau.edu"
+          ><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Email</span></a
+        >
+        <a href="https://scholar.google.com/citations?user=I5IZ4GQAAAAJ" target="_blank" rel="noopener"
+          ><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a
+        >
+        <a href="https://www.linkedin.com/in/ahmed-imteaj-a13343a3" target="_blank" rel="noopener"
+          ><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a
+        >
+        <a href="https://orcid.org/0000-0002-6975-3997" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hm-biowrap">
+    <div class="hm-bio">{{ content }}</div>
+    <aside class="ri" aria-label="Research interests">
+      <h2 class="ri-h">Research interests</h2>
+      <div class="ri-orbit">
+        <span class="ri-ring ri-ring--1" aria-hidden="true"></span>
+        <span class="ri-ring ri-ring--2" aria-hidden="true"></span>
+        <div class="ri-spin">
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#7c3aed;--c2:#4f46e5"
+            data-t="vlm"
+            data-name="Large Vision-Language Models and Generative AI"
+            data-desc="Multimodal models that see, read, reason and generate."
+          >
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#db2777;--c2:#e11d48"
+            data-t="trust"
+            data-name="AI Safety, Alignment and Trustworthy AI"
+            data-desc="Making AI reliable, robust and aligned with human intent."
+          >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#ea580c;--c2:#d97706"
+            data-t="robust"
+            data-name="Control and Dynamics of Foundation Models"
+            data-desc="Understanding and steering how foundation models behave."
+          >
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#0d9488;--c2:#059669"
+            data-t="fl"
+            data-name="Edge, Federated and Distributed AI"
+            data-desc="Private, efficient learning across many devices."
+          >
+            <i class="fa-solid fa-circle-nodes" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#2563eb;--c2:#0891b2"
+            data-t="cv"
+            data-name="Computer Vision and 3D/4D Reconstruction"
+            data-desc="Reconstructing and understanding scenes in 3D and over time."
+          >
+            <i class="fa-solid fa-cube" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#9333ea;--c2:#c026d3"
+            data-t="trust"
+            data-name="Agentic AI"
+            data-desc="AI agents that plan, act and collaborate safely."
+          >
+            <i class="fa-solid fa-robot" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#0284c7;--c2:#6366f1"
+            data-t="quantum"
+            data-name="Quantum AI"
+            data-desc="Quantum machine learning and quantum-safe intelligence."
+          >
+            <i class="fa-solid fa-atom" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="ri-node"
+            style="--c1:#16a34a;--c2:#65a30d"
+            data-t="apps"
+            data-name="AI for the Physical World"
+            data-desc="Smart cities, environmental intelligence, autonomous vehicles, underwater monitoring, healthcare and critical infrastructure."
+          >
+            <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="ri-core" aria-live="polite">
+          <span class="ri-core-ic" aria-hidden="true"><i class="fa-solid fa-eye"></i></span>
+          <b class="ri-core-name">Large Vision-Language Models and Generative AI</b>
+          <span class="ri-core-desc">Multimodal models that see, read, reason and generate.</span>
+        </div>
+      </div>
+      <p class="ri-tip">Point at a domain to learn more, or select it to see related papers.</p>
+    </aside>
+  </div>
+
+  <section class="vz" aria-label="SPEED Lab vision">
+    <span class="vz-mark" aria-hidden="true">“</span>
+    <p class="vz-line" aria-live="off"><span class="vz-text"></span><span class="vz-caret" aria-hidden="true"></span></p>
+    <ul class="vz-src" hidden>
+      <li>Making multimodal AI secure, robust and trustworthy, from the cloud to the edge.</li>
+      <li>Turning vision-language models into reliable tools for cities, oceans, roads and hospitals.</li>
+      <li>Training the next generation of researchers to build AI that people can trust.</li>
+    </ul>
+    <span class="vz-by">SPEED Lab vision</span>
+  </section>
+
+  <nav class="hm-jump" aria-label="On this page">
+    <a href="#hm-highlights"><i class="fa-solid fa-trophy" aria-hidden="true"></i>2026 highlights</a>
+    <a href="#hm-research"><i class="fa-solid fa-compass" aria-hidden="true"></i>Research</a>
+    <a href="#hm-news"><i class="fa-solid fa-bolt" aria-hidden="true"></i>News</a>
+    <a href="#hm-support"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Research support</a>
+  </nav>
+
+  <!-- 2026 highlights -->
+  {% assign hl = site.data.highlights_2026 %}
+  <section class="hm-sec hm-hl" id="hm-highlights">
+    <h2 class="hm-h2">2026 at top AI venues</h2>
+    {% assign n_astar = hl | where: 'rank', 'CORE A*' | size %}
+    {% assign n_q1 = hl | where: 'rank', 'Q1 Journal' | size %}
+    {% assign hl_venues = hl | map: 'venue' | uniq %}
+    <p class="hm-hl-sub">
+      <span class="hm-hl-big" data-count="{{ hl.size }}">{{ hl.size }}</span>
+      <span class="hm-hl-line"
+        ><strong>SPEED Lab papers in 2026</strong>, {{ n_astar }} of them at <strong class="hm-hl-astar">CORE A*</strong> venues and {{ n_q1 }} in
+        <strong class="hm-hl-q1">Q1 journals</strong>, across
+        <span class="hm-hl-vlist">
+          {%- for v in hl_venues -%}
+            {%- if v != 'arXiv' -%}
+              <span class="hm-hl-vn" data-v="{{ v }}">{{ v | remove: ' 2026' }}</span>
+            {% endif -%}
+          {%- endfor -%}
+        </span></span
+      >
+    </p>
+    <div class="hm-hl-filters" role="group" aria-label="Filter highlights by venue">
+      <button class="hm-hlf is-on" data-v="all" aria-pressed="true">All</button>
+      {% assign venues = hl | map: 'venue' | uniq %}
+      {% for v in venues -%}
+        <button class="hm-hlf" data-v="{{ v }}" aria-pressed="false">{{ v }}</button>
+      {%- endfor %}
+    </div>
+    <div class="hm-hl-grid">
+      {% for h in hl %}
+        <a class="hm-hl-card" data-v="{{ h.venue }}" href="{{ '/publications/' | relative_url }}#{{ h.key }}">
+          <span class="hm-hl-top">
+            <span class="hm-hl-venue">{{ h.venue }}</span>
+            <span class="hm-hl-badges"
+              ><span class="hm-hl-track">{{ h.track }}</span>
+              {%- if h.rank != '' -%}
+                <span class="hm-hl-rank">{{ h.rank }}</span>
+              {%- endif -%}
+            </span>
+          </span>
+          <span class="hm-hl-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ h.where }}</span>
+          <span class="hm-hl-meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ h.when }}</span>
+          <span class="hm-hl-title">{{ h.title }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Research interests explorer -->
+  <section class="hm-sec" id="hm-research">
+    <h2 class="hm-h2">Research</h2>
+    <div class="hm-explore">
+      <div class="hm-topics" role="tablist" aria-label="Research interests">
+        <button class="hm-topic is-on" role="tab" aria-selected="true" data-sel="1" data-t="sel">
+          <span class="hm-ti"><i class="fa-solid fa-star" aria-hidden="true"></i></span><span class="hm-tl-label">Selected publications</span
+          ><span class="hm-tc"></span>
+        </button>
+        <button class="hm-topic" role="tab" aria-selected="false" data-re="vision-language|vlm|lvlm|multimodal|clip|language model|llm" data-t="vlm">
+          <span class="hm-ti"><i class="fa-solid fa-eye" aria-hidden="true"></i></span
+          ><span class="hm-tl-label">Vision-language models and multimodal LLMs</span><span class="hm-tc"></span>
+        </button>
+        <button class="hm-topic" role="tab" aria-selected="false" data-re="federated" data-t="fl">
+          <span class="hm-ti"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i></span
+          ><span class="hm-tl-label">Federated learning for edge devices</span><span class="hm-tc"></span>
+        </button>
+        <button
+          class="hm-topic"
+          role="tab"
+          aria-selected="false"
+          data-re="secur|privacy|trust|attack|poison|jailbreak|intrusion|exploit"
+          data-t="trust"
+        >
+          <span class="hm-ti"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span
+          ><span class="hm-tl-label">Trustworthy AI, agentic AI and cybersecurity</span><span class="hm-tc"></span>
+        </button>
+        <button class="hm-topic" role="tab" aria-selected="false" data-re="robust|adversarial|hallucinat" data-t="robust">
+          <span class="hm-ti"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><span class="hm-tl-label">Robustness of VLMs and FL</span
+          ><span class="hm-tc"></span>
+        </button>
+        <button class="hm-topic" role="tab" aria-selected="false" data-re="quantum" data-t="quantum">
+          <span class="hm-ti"><i class="fa-solid fa-atom" aria-hidden="true"></i></span
+          ><span class="hm-tl-label">Quantum AI and post-quantum security</span><span class="hm-tc"></span>
+        </button>
+        <button class="hm-topic" role="tab" aria-selected="false" data-re="image|video|uav|drone|pose|skeleton|land cover|chart|scene" data-t="cv">
+          <span class="hm-ti"><i class="fa-solid fa-cube" aria-hidden="true"></i></span
+          ><span class="hm-tl-label">Computer vision, 3D models and digital twins</span><span class="hm-tc"></span>
+        </button>
+        <button
+          class="hm-topic"
+          role="tab"
+          aria-selected="false"
+          data-re="vehicle|driver|road|traffic|medical|health|wearable|stress|crime|surveillance|power|disaster|land cover"
+          data-t="apps"
+        >
+          <span class="hm-ti"><i class="fa-solid fa-city" aria-hidden="true"></i></span
+          ><span class="hm-tl-label">Applications: transportation, health, surveillance, infrastructure</span><span class="hm-tc"></span>
+        </button>
+      </div>
+      <div class="hm-papers" role="tabpanel" aria-live="polite">
+        <div class="hm-plist">{% bibliography --template bib_mini --group_by none %}</div>
+        <p class="hm-pnone" hidden>Ongoing work in the SPEED Lab. Publications in this area are on the way.</p>
+        <a class="hm-pall" href="{{ '/publications/' | relative_url }}">See all publications</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  {% assign news = site.news | reverse %}
+  <section class="hm-sec hm-news" id="hm-news">
+    <h2 class="hm-h2">
+      News <span class="hm-live" aria-hidden="true"><i></i>Latest</span>
+    </h2>
+
+    <div class="hm-spot" aria-roledescription="carousel" aria-label="Latest news" hidden>
+      <div class="hm-spot-track"></div>
+      <div class="hm-spot-ctl">
+        <button class="hm-spot-btn" type="button" data-d="-1" aria-label="Previous story">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <div class="hm-spot-dots" role="tablist" aria-label="Choose a story"></div>
+        <button class="hm-spot-btn" type="button" data-d="1" aria-label="Next story">
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="hm-nbar">
+      <div class="hm-nf" role="group" aria-label="Filter news">
+        <button class="hm-nfb is-on" data-c="all" aria-pressed="true">All <span></span></button>
+        <button class="hm-nfb" data-c="paper" aria-pressed="false">
+          <i class="fa-solid fa-file-lines" aria-hidden="true"></i>Papers <span></span>
+        </button>
+        <button class="hm-nfb" data-c="grant" aria-pressed="false">
+          <i class="fa-solid fa-trophy" aria-hidden="true"></i>Grants and awards <span></span>
+        </button>
+        <button class="hm-nfb" data-c="student" aria-pressed="false">
+          <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Student success <span></span>
+        </button>
+        <button class="hm-nfb" data-c="talk" aria-pressed="false">
+          <i class="fa-solid fa-microphone" aria-hidden="true"></i>Talks and media <span></span>
+        </button>
+        <button class="hm-nfb" data-c="service" aria-pressed="false">
+          <i class="fa-solid fa-people-group" aria-hidden="true"></i>Service <span></span>
+        </button>
+      </div>
+      <label class="hm-nsearch"
+        ><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="Search news" aria-label="Search news"
+      ></label>
+    </div>
+    <p class="hm-nempty" hidden>No news matches that search.</p>
+
+    <div class="hm-tl">
+      {% for item in news %}
+        {% assign y = item.date | date: '%Y' %}
+        <article
+          class="hm-ni"
+          data-year="{{ y }}"
+          {% if item.spotlight %}
+            data-spot="1"
+          {% endif %}
+        >
+          <button class="hm-nh" type="button" aria-expanded="false">
+            <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d' }}</time>
+            <span class="hm-ncat"></span>
+            <span class="hm-nt"></span>
+            <span class="hm-nchev" aria-hidden="true"></span>
+          </button>
+          <div class="hm-ncw">
+            <div class="hm-nc">
+              {% if item.inline -%}
+                {{- item.content | emojify -}}
+              {%- else -%}
+                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+              {%- endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <button class="hm-more" type="button" hidden></button>
+  </section>
+
+  <!-- Research support -->
+  <section class="hm-sec" id="hm-support">
+    <h2 class="hm-h2">Research support</h2>
+    <div class="hm-sponsors">
+      {% for sp in site.data.sponsors %}
+        <a class="hm-sp" href="{{ '/grants-awards/' | relative_url }}" aria-label="{{ sp.name }}: {{ sp.funds }}">
+          <span class="hm-sp-logo"
+            ><img src="{{ '/assets/img/sponsors/' | append: sp.logo | relative_url }}" alt="{{ sp.name }}" loading="lazy"
+          ></span>
+          <span class="hm-sp-cap"
+            ><strong>{{ sp.name }}</strong>{{ sp.funds -}}
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<script defer src="{{ '/assets/js/home-plus.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script defer src="{{ '/assets/js/ri.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
 <script>
   (function () {
