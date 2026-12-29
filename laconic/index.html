@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LACONIC: decision-preserving communication for autonomous teams</title>
+    <meta
+      name="description"
+      content="LACONIC: fundamental limits of decision-preserving multi-agent communication under uncertain shared knowledge. Concept, theory and preliminary results."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      onload="
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true },
+          ],
+        })
+      "
+    ></script>
+    <style>
+      :root {
+        --paper: #f5f7fa;
+        --panel: #ffffff;
+        --ink: #172131;
+        --muted: #4a5668;
+        --rule: #c8d0db;
+        --signal: #1b6ca8;
+        --signal-deep: #134e7b;
+        --amber: #e08a00;
+        --amber-text: #8a5300;
+        --band: #f6dfb4;
+        --cond: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+        --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        --measure: 68ch;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 17px/1.6 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--signal-deep);
+        text-underline-offset: 2px;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--signal);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--cond);
+        font-weight: 600;
+        line-height: 1.1;
+        margin: 0;
+      }
+      h2 {
+        font-size: clamp(30px, 3.6vw, 42px);
+        letter-spacing: -0.01em;
+        margin-bottom: 14px;
+      }
+      h3 {
+        font-size: 22px;
+        margin-bottom: 6px;
+      }
+      p {
+        margin: 0 0 14px;
+        max-width: var(--measure);
+      }
+      .lede {
+        font-size: 19px;
+        color: var(--ink);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .small {
+        font-size: 14.5px;
+        line-height: 1.5;
+      }
+
+      /* header */
+      .top {
+        border-bottom: 1px solid var(--rule);
+        background: var(--paper);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .top .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+      }
+      .wordmark {
+        font-family: var(--cond);
+        font-weight: 700;
+        font-size: 21px;
+        letter-spacing: 0.02em;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      nav a {
+        font-size: 15px;
+        color: var(--muted);
+        text-decoration: none;
+        margin-left: 22px;
+      }
+      nav a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+      }
+      @media (max-width: 760px) {
+        nav {
+          display: none;
+        }
+      }
+
+      /* hero */
+      .hero {
+        padding: 56px 0 40px;
+      }
+      .hero .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 56px;
+        align-items: start;
+      }
+      @media (max-width: 1020px) {
+        .hero .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .hero h1 {
+        font-size: clamp(60px, 13vw, 168px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 0.86;
+      }
+      .hero .title {
+        font-family: var(--cond);
+        font-weight: 500;
+        font-size: clamp(20px, 2.4vw, 28px);
+        line-height: 1.25;
+        margin: 14px 0 34px;
+        max-width: 44ch;
+      }
+      .claim {
+        font-size: 21px;
+        line-height: 1.5;
+        max-width: 30ch;
+        margin-bottom: 28px;
+      }
+      .field-box {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .field-box figure {
+        margin: 0;
+      }
+      #bits {
+        display: block;
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        width: 200px;
+        height: 200px;
+      }
+      .field-cap {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 8px;
+        max-width: 560px;
+        line-height: 1.45;
+      }
+      .token {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: start;
+        gap: 12px 40px;
+        align-items: end;
+        max-width: 560px;
+        border-top: 2px solid var(--signal);
+        padding-top: 12px;
+      }
+      .token-scale {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .token .cells {
+        display: flex;
+        gap: 3px;
+      }
+      .token .cells span {
+        width: 20px;
+        height: 20px;
+        background: var(--signal);
+        display: block;
+      }
+      .token .cells span.half {
+        background: linear-gradient(90deg, var(--signal) 50%, transparent 50%);
+        outline: 1px solid var(--signal);
+        outline-offset: -1px;
+      }
+      .token .actual {
+        display: flex;
+        gap: 1px;
+        height: 20px;
+        align-items: center;
+      }
+      .token .actual i {
+        width: 1px;
+        height: 1px;
+        background: var(--signal);
+        display: block;
+      }
+      .token p {
+        margin: 0;
+        grid-column: 1/-1;
+        order: -1;
+        font-size: 16px;
+      }
+      .token p b {
+        font-family: var(--cond);
+        font-size: 21px;
+        font-weight: 600;
+        color: var(--signal-deep);
+      }
+
+      /* send demo */
+      .send {
+        margin-top: 4px;
+        padding: 18px 20px;
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        max-width: 560px;
+      }
+      .send-row {
+        display: grid;
+        grid-template-columns: 128px minmax(60px, 1fr) 78px;
+        gap: 12px;
+        align-items: center;
+        margin: 8px 0;
+        font-size: 15px;
+      }
+      .bar {
+        height: 12px;
+        background: #e6eaf0;
+        position: relative;
+        overflow: hidden;
+      }
+      .bar i {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 0;
+        background: var(--signal);
+      }
+      .bar.jpeg i {
+        background: #7d8796;
+      }
+      .clock {
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        color: var(--muted);
+      }
+      button {
+        font: 600 15px var(--sans);
+        background: var(--ink);
+        color: #fff;
+        border: 0;
+        padding: 10px 16px;
+        cursor: pointer;
+      }
+      button.ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--rule);
+        margin-left: 8px;
+      }
+      #sendStatus {
+        min-height: 1.5em;
+        margin: 10px 0 0;
+        font-size: 15px;
+      }
+
+      /* sections */
+      section {
+        padding: 64px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 48px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      figure.plot {
+        margin: 0;
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        padding: 14px;
+      }
+      figure.plot img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      figure.plot figcaption {
+        font-size: 14.5px;
+        color: var(--muted);
+        margin-top: 10px;
+        line-height: 1.5;
+        text-align: justify;
+      }
+      .wide {
+        margin-top: 26px;
+      }
+
+      /* formula */
+      .formula {
+        background: var(--panel);
+        border-left: 4px solid var(--signal);
+        padding: 12px 18px;
+        margin: 18px 0;
+        max-width: var(--measure);
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+      .formula .katex-display {
+        margin: 0.4em 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 2px;
+      }
+      .formula .katex {
+        font-size: 1.02em;
+      }
+      @media (max-width: 600px) {
+        .formula .katex {
+          font-size: 0.92em;
+        }
+      }
+      html,
+      body {
+        overflow-x: clip;
+      }
+
+      /* thrusts */
+      .thrusts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+        margin-top: 28px;
+        border-top: 2px solid var(--ink);
+      }
+      .thrusts > div {
+        padding: 18px 22px 4px 0;
+      }
+      .thrusts > div + div {
+        padding-left: 22px;
+        border-left: 1px solid var(--rule);
+      }
+      .thrusts .tag {
+        font-family: var(--cond);
+        font-weight: 700;
+        font-size: 34px;
+        color: var(--signal);
+        line-height: 1;
+      }
+      @media (max-width: 820px) {
+        .thrusts {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .thrusts > div + div {
+          border-left: 0;
+          padding-left: 0;
+          border-top: 1px solid var(--rule);
+        }
+      }
+
+      /* certificate widget */
+      .cert {
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        padding: 20px 22px;
+        margin-top: 8px;
+      }
+      .cert label {
+        display: grid;
+        grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) 48px;
+        gap: 12px;
+        align-items: center;
+        font-size: 15px;
+        margin: 6px 0;
+      }
+      .cert input[type="range"] {
+        width: 100%;
+        accent-color: var(--signal);
+      }
+      .cert output {
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+      #line {
+        width: 100%;
+        height: 84px;
+        display: block;
+        margin: 12px 0 6px;
+      }
+      #verdict {
+        font-size: 17px;
+        font-weight: 600;
+        min-height: 3em;
+        margin: 6px 0 0;
+        max-width: none;
+      }
+      #verdict.safe {
+        color: var(--signal-deep);
+      }
+      #verdict.band {
+        color: var(--amber-text);
+      }
+
+      /* tables */
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15.5px;
+        background: var(--panel);
+      }
+      caption {
+        caption-side: top;
+        text-align: left;
+        font-size: 14.5px;
+        color: var(--muted);
+        padding: 0 0 8px;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--rule);
+        padding: 9px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-weight: 600;
+        border-bottom: 2px solid var(--ink);
+      }
+      td.num,
+      th.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      tr.us td {
+        background: #eaf2f9;
+        font-weight: 600;
+      }
+      .tablewrap {
+        overflow-x: auto;
+      }
+      .status {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .status.ok {
+        color: var(--signal-deep);
+      }
+      .status.wait {
+        color: var(--muted);
+      }
+
+      /* results list */
+      .facts {
+        list-style: none;
+        padding: 0;
+        margin: 18px 0 0;
+        max-width: var(--measure);
+      }
+      .facts li {
+        padding: 12px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .facts li b {
+        font-weight: 600;
+      }
+
+      /* theory */
+      .theory {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 40px;
+        margin-top: 20px;
+      }
+      .theory div {
+        padding: 14px 0;
+        border-top: 1px solid var(--rule);
+      }
+      @media (max-width: 820px) {
+        .theory {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      footer {
+        border-top: 1px solid var(--rule);
+        padding: 36px 0 56px;
+        font-size: 14.5px;
+        color: var(--muted);
+      }
+      footer p {
+        max-width: 90ch;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="wordmark" href="#top">LACONIC</a>
+        <nav aria-label="Sections">
+          <a href="#idea">Idea</a><a href="#results">Results</a><a href="#tests">Tests</a><a href="#plan">Plan</a><a href="#team">Team</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="hero">
+        <div class="wrap">
+          <h1>LACONIC</h1>
+          <p class="title">Fundamental limits of decision-preserving multi-agent communication under uncertain shared knowledge</p>
+        </div>
+        <div class="wrap grid">
+          <div>
+            <p class="claim">How many bits does a teammate need to make the right call, when you can’t be sure what it already believes?</p>
+
+            <div class="send" aria-labelledby="sendTitle">
+              <h3 id="sendTitle">Same decision quality, two messages</h3>
+              <p class="small muted">
+                A UAV tells a UGV which of four routes is clear over a jammed 2.4 kbps link. Both messages below give 64.4% mission success under the
+                worst admissible UGV belief.
+              </p>
+              <div class="send-row">
+                <span>LACONIC token<br /><span class="muted small">3.5 bits (mean)</span></span>
+                <div class="bar"><i id="barL"></i></div>
+                <span class="clock" id="clockL">0 ms</span>
+              </div>
+              <div class="send-row">
+                <span>JPEG photograph<br /><span class="muted small">410,104 bits</span></span>
+                <div class="bar jpeg"><i id="barJ"></i></div>
+                <span class="clock" id="clockJ">0.0 s</span>
+              </div>
+              <button id="sendBtn" type="button">Send both at 2.4 kbps</button><button id="resetBtn" class="ghost" type="button">Reset</button>
+              <p id="sendStatus" aria-live="polite"></p>
+            </div>
+            <div class="token" style="margin-top: 26px">
+              <div class="token-scale">
+                <span class="small muted">The LACONIC token, same scale as the field</span>
+                <div class="actual" id="actual" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="token-scale">
+                <span class="small muted">Enlarged</span>
+                <div class="cells" aria-hidden="true"><span></span><span></span><span></span><span class="half"></span></div>
+              </div>
+              <p><b>3.5 bits</b> on average per decision, with a worst-case excess error of 0.04% against a 1% budget.</p>
+            </div>
+          </div>
+
+          <div class="field-box">
+            <figure>
+              <canvas
+                id="bits"
+                width="560"
+                height="560"
+                role="img"
+                aria-label="A field of 410,104 dots, one per bit of a 640 by 480 JPEG photograph"
+              ></canvas>
+              <figcaption class="field-cap" id="fieldCap">
+                410,104 bits: one 640 × 480 JPEG photograph (quality 75). Each pixel in this panel is one bit.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <section id="problem">
+        <div class="wrap two">
+          <div>
+            <h2>The problem</h2>
+            <p class="lede">
+              Autonomous teams on 0.1–10 kbps links must either send more than the link can carry, or compress against a prior they assume they share.
+            </p>
+            <p>
+              Compression that relies on a shared prior fails silently when teammates’ beliefs drift apart, and under jamming, mobility and drift
+              those shared priors are exactly what cannot be trusted. Distributed source coding, the information bottleneck and learned task-oriented
+              methods bound distortion or average accuracy for a receiver whose side information is known. Learned multi-agent protocols carry no
+              guarantee.
+            </p>
+            <p>
+              We know of no theory that prices the risk of an uncertain receiver. LACONIC sets out to build one, and the codes and detectors that go
+              with it.
+            </p>
+          </div>
+          <div>
+            <div class="tablewrap">
+              <table>
+                <caption>
+                  Where existing approaches stop (Volume 1, Table 2).
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Approach</th>
+                    <th>Receiver knowledge assumed</th>
+                    <th>LACONIC advance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Distributed source coding, coding for computing</td>
+                    <td>Joint law; finite known decoder set</td>
+                    <td>Regret over a continuum of receiver beliefs</td>
+                  </tr>
+                  <tr>
+                    <td>Robust, universal, mismatched coding</td>
+                    <td>Source class, or one known mismatch</td>
+                    <td>Worst case over unknown receiver beliefs</td>
+                  </tr>
+                  <tr>
+                    <td>Information bottleneck, semantic communication</td>
+                    <td>One fixed receiver and task</td>
+                    <td>Worst-case regret, converses, impossibility</td>
+                  </tr>
+                  <tr>
+                    <td>Learned or belief-based communication; event triggers</td>
+                    <td>Training data; known joint belief</td>
+                    <td>Regret bounds; mismatch detection with false-alarm control</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="idea">
+        <div class="wrap">
+          <h2>The idea: price the receiver’s uncertainty</h2>
+          <div class="two">
+            <div>
+              <p class="lede">
+                Send only what could change a teammate’s next decision, and certify that the decision stays safe for every belief the teammate might
+                hold.
+              </p>
+              <p>
+                Both agents run a shared world model whose prediction \(\hat\pi\) is common knowledge. The receiver’s actual prior \(\pi\) may drift
+                from it, and is known only to lie within \(\delta\) of \(\hat\pi\). The central object is the <b>robust operational rate</b>: the
+                fewest expected bits that keep the receiver’s decision regret at most \(\varepsilon\) for every such belief.
+              </p>
+              <div class="formula">
+                \[ R^*(\varepsilon,\delta) \;=\; \inf_f \; \mathbb{E}_{\hat\pi}\,|f(X)| \quad \text{subject to} \quad \sup_{\pi\in U_\delta(\hat\pi)}
+                \mathrm{Reg}_\pi(f) \le \varepsilon \]
+              </div>
+              <p>\(\delta = 0\) recovers known-receiver task-oriented coding. \(\delta > 0\) is the new object.</p>
+            </div>
+            <div>
+              <div class="cert" aria-labelledby="certTitle">
+                <h3 id="certTitle">Try the safety check</h3>
+                <p class="small muted">
+                  For 0–1 loss, Lemma 2 says the decision alone is safe for every receiver within \(\delta\) exactly when the top-two margin \(g\) (in
+                  log-posterior units) is at least \(2\delta\). Otherwise the message is in the band and also carries the rivals and their margins.
+                </p>
+                <label for="g"
+                  ><span>Top-two margin \(g\)</span><input id="g" type="range" min="0" max="3" step="0.01" value="1.40" /><output id="gOut" for="g"
+                    >1.40</output
+                  ></label
+                >
+                <label for="d"
+                  ><span>Receiver uncertainty \(\delta\)</span><input id="d" type="range" min="0" max="1.5" step="0.01" value="0.50" /><output
+                    id="dOut"
+                    for="d"
+                    >0.50</output
+                  ></label
+                >
+                <svg id="line" viewBox="0 0 600 84" role="img" aria-label="Margin number line with the band from 0 to two delta shaded"></svg>
+                <p id="verdict" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="plot wide">
+            <img
+              src="assets/fig2_concept.svg"
+              alt="Diagram of the LACONIC sender–receiver loop: sensors feed D1 likelihood heads, a safety check, and a token sent over a 0.1–10 kbps link to the receiver; a D3 detector watches acknowledgments and triggers a response; panel b shows that only margins inside the band of width 2 delta cost extra bits."
+              width="1890"
+              height="690"
+            />
+            <figcaption>
+              (a) D1 turns sensor data into likelihood ratios. Lemma 2 checks, per message, whether the decision alone is safe for every admissible
+              receiver. Rivals and margins are sent only in the band. D3 watches acknowledgments, widening \(\hat\delta\) or resynchronizing, and D2
+              proves the limits. (b) Only band epochs, a fraction \(p_\delta\), cost extra bits.
+            </figcaption>
+          </figure>
+
+          <div class="thrusts">
+            <div>
+              <span class="tag">D1</span>
+              <h3>Decision-sufficient tokens</h3>
+              <p class="small">
+                Calibrated likelihood heads per modality, fused and turned into a token relative to the shared prediction. Each message carries only
+                what could change a teammate’s next decision, so more sensors or resolution do not lengthen it.
+              </p>
+            </div>
+            <div>
+              <span class="tag">D2</span>
+              <h3>Limits under uncertain receivers</h3>
+              <p class="small">
+                Achievability, converse and impossibility results for \(R^*(\varepsilon,\delta)\). D2 sets the minimum bits per decision for a given
+                risk and disagreement, so link budgets are fixed in advance.
+              </p>
+            </div>
+            <div>
+              <span class="tag">D3</span>
+              <h3>Detect and resynchronize</h3>
+              <p class="small">
+                Sequential tests on short acknowledgments (CUSUM, e-processes, Huber-robust tests) flag when compression has become unsafe, so the
+                team pays for a full update only then.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="results">
+        <div class="wrap">
+          <h2>Preliminary results</h2>
+          <p class="lede">Simulations and a real-data pilot run for the proposal. Unless noted, simulated runs use known likelihoods.</p>
+
+          <div class="two">
+            <div>
+              <div class="tablewrap">
+                <table>
+                  <caption>
+                    Route choice over a jammed 2.4 kbps link: shared prediction (0.4, 0.3, 0.2, 0.1), UGV belief within \(\delta = 0.5\), excess-error
+                    budget \(\varepsilon = 1\%\) (Volume 1, Table 1).
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Message per decision</th>
+                      <th class="num">Bits</th>
+                      <th class="num">Airtime</th>
+                      <th class="num">Worst excess error</th>
+                      <th class="num">Mission success</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>640 × 480 JPEG photograph (quality 75)</td>
+                      <td class="num">410,104</td>
+                      <td class="num">171 s</td>
+                      <td class="num">0 (full evidence)</td>
+                      <td class="num">64.4%</td>
+                    </tr>
+                    <tr>
+                      <td>Route ID only (UGV belief assumed known)</td>
+                      <td class="num">2</td>
+                      <td class="num">0.8 ms</td>
+                      <td class="num">1.42%</td>
+                      <td class="num">58.0%</td>
+                    </tr>
+                    <tr>
+                      <td>Likelihood ratios, 4 bits each (3 values)</td>
+                      <td class="num">12</td>
+                      <td class="num">5 ms</td>
+                      <td class="num">0.82%</td>
+                      <td class="num">61.0%</td>
+                    </tr>
+                    <tr class="us">
+                      <td>LACONIC token (3 bits; 6 near the boundary)</td>
+                      <td class="num">3.5 (mean)</td>
+                      <td class="num">1.5 ms</td>
+                      <td class="num">0.04%</td>
+                      <td class="num">64.4%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted" style="margin-top: 10px">
+                Errors are against a UGV that sees the full evidence; the JPEG size is a sample photograph’s, not UAV imagery.
+              </p>
+              <ul class="facts">
+                <li>
+                  <b>Whole missions.</b> A mission of 20 route choices succeeds if the UGV meets at most three blocked routes. Under the worst
+                  admissible UGV belief, LACONIC matched full-evidence success at 3.5 bits per decision; quantized likelihood ratios needed 18 bits,
+                  and raw observations 48, to come within 0.3 points.
+                </li>
+                <li>
+                  <b>Rate does not grow with dimension.</b> On a 6-class Gaussian task, raw quantization needed 40 to 10,240 bits per decision as
+                  dimension rose from 8 to 2,048; the robust code needed 3.14–3.18 bits throughout, as Lemma 1 predicts.
+                </li>
+                <li>
+                  <b>Real radio data, learned models.</b> On RadioML 2018.01A (six modulations, SNR ≥ 6 dB) with a calibrated CNN head, the robust
+                  code needed 2.56–2.80 bits per decision as input dimension rose from 2,048 to 262,144; log–log slope 0.001 (95% CI −0.012 to 0.011).
+                  Raw quantization grew from 6,144 to 1,048,576 bits.
+                </li>
+                <li>
+                  <b>Safety under prior mismatch.</b> The known-prior decision code exceeds the 1% budget at \(\delta = 0.5\) (1.15%) and \(\delta =
+                  0.8\) (2.08%); the robust code stays at or below 0.88% at 2.3–4.3 bits.
+                </li>
+                <li>
+                  <b>Detecting unsafe compression.</b> With a 1-bit acknowledgment and a risk-adjusted CUSUM at a false-alarm run length of at least
+                  1,000 messages, doubled sensor noise was flagged after 17 messages on average, and a 1.6× rise in error after 27. Slow prior drift
+                  near the budget took 140–160 messages, so the plan schedules resynchronization for it.
+                </li>
+              </ul>
+            </div>
+            <div>
+              <figure class="plot">
+                <img
+                  src="assets/fig1_mission.svg"
+                  alt="Line chart of mission success against bits per decision on a log scale: LACONIC reaches the full-evidence level of 0.644 at 3.5 bits; route ID alone gives 0.58 at 2 bits; likelihood ratios reach it near 18 bits and raw data near 48."
+                />
+                <figcaption>Success of 20-leg missions under the worst-case UGV belief against bits per decision (Volume 1, Fig. 1).</figcaption>
+              </figure>
+              <figure class="plot" style="margin-top: 22px">
+                <img
+                  src="assets/fig3_pilot.svg"
+                  alt="Three stacked panels. (a) Bits per decision against observation dimension: raw quantization grows steeply with dimension while the robust code stays near 3 bits, in simulation and on RadioML. (b) Worst-case excess error against prior ambiguity: the known-prior code crosses the 0.01 budget, the robust code stays below it. (c) Margin bits per rival against the error budget, following a slope of one half."
+                />
+                <figcaption>
+                  (a) Rate against dimension, simulated and on RadioML; (b) worst-case excess error against prior ambiguity; (c) bits per rival
+                  against the error budget (Volume 1, Fig. 3).
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 44px">Theory derived for the proposal</h3>
+          <p class="small muted">Complete proofs and extensions are a funded task (T3).</p>
+          <div class="theory">
+            <div>
+              <b>Lemma 1, dimension reduction.</b> The rate depends on the sensors only through the law of the likelihood-ratio vector: raw dimension
+              and redundant modalities cost bits only insofar as they change that law.
+            </div>
+            <div>
+              <b>Lemma 2, closed-form certificate.</b> Whether a compressed decision is safe for every admissible receiver can be checked per message
+              in \(O(K\cdot|A|)\) operations; for 0–1 loss it is the margin test \(g \ge 2\delta\).
+            </div>
+            <div>
+              <b>Lemma 3, learned likelihoods.</b> If a learned likelihood-ratio vector is within \(\gamma\) of the truth, certifying at
+              \(\delta+\gamma\) keeps every clear-cut decision safe: model error is absorbed as extra prior ambiguity.
+            </div>
+            <div>
+              <b>Proposition 1, achievability.</b> A boundary-band code pays the robustness premium only on in-band epochs, with
+              \(\tfrac12\log_2(1/\varepsilon)\) precision bits per rival.
+            </div>
+            <div>
+              <b>Proposition 2, impossibility.</b> With continuous evidence and any \(\delta > 0\), zero-regret robust compression needs unbounded
+              rate: receiver uncertainty has a price that diverges as \(\varepsilon \to 0\).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tests">
+        <div class="wrap">
+          <h2>What would prove us wrong</h2>
+          <p class="lede">The central hypothesis H makes three predictions, each with a pre-registered falsification test.</p>
+          <div class="formula">
+            \[ R^*(\varepsilon,\delta) - R^*(\varepsilon,0) \;=\; \Theta\!\left( f_g(0)\,\delta\,\log_2(\delta/\varepsilon) \right) \quad \text{for }
+            \sqrt{\varepsilon} \le \delta \ll 1 \]
+          </div>
+          <p class="small muted">\(f_g(0)\) is the density of the top-two margin at the decision boundary.</p>
+          <div class="tablewrap">
+            <table>
+              <caption>
+                Predictions of H (Volume 1, Table 3) and what the pilots show so far.
+              </caption>
+              <thead>
+                <tr>
+                  <th>Prediction</th>
+                  <th>H is falsified if</th>
+                  <th>Pilot so far</th>
+                  <th>Full test</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <b>P1 Dimension invariance.</b> With learned heads, rate at matched regret does not grow with raw dimension or redundant
+                    modalities.
+                  </td>
+                  <td>95% CI of the log–log slope lies entirely outside [−0.1, 0.1]</td>
+                  <td><span class="status ok">Consistent.</span> RadioML slope 0.001, 95% CI −0.012 to 0.011, over about two decades.</td>
+                  <td>Month 12, three modalities, ≥ three decades</td>
+                </tr>
+                <tr>
+                  <td><b>P2 Boundary law.</b> Excess rate scales with \(f_g(0)\,\delta\,\log_2(\delta/\varepsilon)\).</td>
+                  <td>&lt; 70% of excess bits in band, or r &lt; 0.8 across tasks</td>
+                  <td><span class="status wait">Early sign.</span> Band probability rose almost linearly with \(\delta\), from 0.05 to 0.33.</td>
+                  <td>Month 24</td>
+                </tr>
+                <tr>
+                  <td><b>P3 Precision law.</b> Each in-band rival costs \(\tfrac12\log_2(1/\varepsilon)\) bits.</td>
+                  <td>Fitted coefficient outside 0.5 ± 0.15</td>
+                  <td><span class="status ok">Consistent.</span> 0.468 and 0.471 bits per halving of \(\varepsilon\) (95% intervals 0.44–0.49).</td>
+                  <td>Month 24</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted" style="margin-top: 12px">A falsified prediction is reported as a result.</p>
+        </div>
+      </section>
+
+      <section id="plan">
+        <div class="wrap two">
+          <div>
+            <h2>Plan and milestones</h2>
+            <p class="lede">
+              Year 1 builds the foundations and ends in a go/no-go decision; Year 2 proves the limits and robustness; an optional Year 3 scales to
+              larger teams and field hardware.
+            </p>
+            <div class="tablewrap">
+              <table>
+                <caption>
+                  Milestones and exit criteria (Volume 1, Table 7).
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Milestone and exit criterion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>3–4</td>
+                    <td>Benchmark specification; P1–P3 pre-registered</td>
+                  </tr>
+                  <tr>
+                    <td>6</td>
+                    <td>Lemmas 1–3 and Propositions 1–2 proved; two-modality heads</td>
+                  </tr>
+                  <tr>
+                    <td>12</td>
+                    <td>Go/no-go: rate within 2× of a proved bound; P1 tested; ≥ 50% fewer bits at ≤ 5% performance loss</td>
+                  </tr>
+                  <tr>
+                    <td>18</td>
+                    <td>Detection delay ≤ 20 messages at false-alarm run length ≥ 1,000, for mismatches ≥ 2× budget</td>
+                  </tr>
+                  <tr>
+                    <td>24</td>
+                    <td>Bounds matched on three task families; P2–P3 tested; ≥ 80% fewer bits at ≤ 5% loss</td>
+                  </tr>
+                  <tr>
+                    <td>30–36</td>
+                    <td>Optional: four or more agents with adversaries; UGV/UAV demonstration; toolkit v1.0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <figure class="plot">
+              <img
+                src="assets/fig5_schedule.svg"
+                alt="Gantt chart of tasks T1 to T7 over 36 months, with milestones at months 6, 12, 18, 24, 30 and 36 and the third year shaded as an option."
+              />
+              <figcaption>
+                Schedule of tasks T1–T7. Diamonds mark milestones; the large one is the Month-12 go/no-go; shading marks the Year 3 option (Volume 1,
+                Fig. 5).
+              </figcaption>
+            </figure>
+            <h3 style="margin-top: 28px">Open deliverables</h3>
+            <p class="small">
+              Theorems and technical reports (fundamental research, publicly releasable); the open-source LACONIC toolkit under Apache-2.0, with
+              tokenizers, robust encoders, mismatch detectors and ROS 2 and EMANE integration; an open benchmark with emulated 0.1–10 kbps links and
+              exact-regret scoring; and, in the option year, a ground–aerial hardware demonstration with data.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="team">
+        <div class="wrap">
+          <h2>Team</h2>
+          <p class="lede">
+            Principal investigator: Dr. Ahmed Imteaj, Assistant Professor, Department of Electrical Engineering and Computer Science, Florida Atlantic
+            University.
+          </p>
+          <p>
+            He directs the SPEED Lab (Secure Prediction, Edge AI and Multimodal LLM Lab), which will maintain the LACONIC toolkit and benchmark as
+            tested public repositories. Two doctoral research assistants own theory and systems across all years.
+          </p>
+          <p><a href="mailto:aimteaj@fau.edu">aimteaj@fau.edu</a> &nbsp; <a href="https://speedlab.network">speedlab.network</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          LACONIC is proposed to the DARPA Young Faculty Award program, 2027, Topic Area 12. This page summarizes the proposal’s concept and
+          preliminary results for convenience; the proposal itself is the authoritative description.
+        </p>
+        <p>
+          All results here are pilots run for the proposal: simulations with known likelihoods, except the RadioML pilot, which uses learned models.
+          Regret in simulation has a Monte Carlo error of about ±0.003.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        // ---------- the bit field: one pixel per bit of the 410,104-bit JPEG
+        const N = 410104;
+        const cv = document.getElementById("bits"),
+          cap = document.getElementById("fieldCap");
+        function drawField() {
+          const grid = document.querySelector(".hero .grid"),
+            padX = 56;
+          const inner = grid.clientWidth - padX; // content width of the hero
+          const avail = window.innerWidth > 1020 ? 560 : Math.max(200, Math.min(560, inner));
+          let cols = Math.floor(avail),
+            perPx = 1;
+          while (Math.ceil(N / perPx / cols) > 760) perPx++;
+          const cells = Math.ceil(N / perPx),
+            rows = Math.ceil(cells / cols);
+          const dpr = window.devicePixelRatio || 1;
+          cv.style.width = cols + "px";
+          cv.style.height = rows + "px";
+          cv.width = Math.round(cols * dpr);
+          cv.height = Math.round(rows * dpr);
+          const ctx = cv.getContext("2d");
+          const img = ctx.createImageData(cv.width, cv.height),
+            d = img.data;
+          let seed = 7;
+          const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+          for (let y = 0; y < cv.height; y++)
+            for (let x = 0; x < cv.width; x++) {
+              const cx = Math.floor(x / dpr),
+                cy = Math.floor(y / dpr),
+                idx = cy * cols + cx,
+                k = (y * cv.width + x) * 4;
+              if (idx >= cells) {
+                d[k + 3] = 0;
+                continue;
+              }
+              const on = rnd() < 0.5;
+              d[k] = on ? 23 : 218;
+              d[k + 1] = on ? 33 : 223;
+              d[k + 2] = on ? 49 : 230;
+              d[k + 3] = 255;
+            }
+          ctx.putImageData(img, 0, 0);
+          // the token at the same scale: 3.5 bits drawn as ceil(3.5 / bits-per-pixel) pixels
+          document.getElementById("actual").innerHTML = "<i></i>".repeat(Math.ceil(3.5 / perPx));
+          cap.textContent =
+            "410,104 bits: one 640 × 480 JPEG photograph (quality 75). " +
+            (perPx === 1 ? "Each pixel in this panel is one bit." : "Each pixel in this panel is " + perPx + " bits.");
+        }
+        drawField();
+        let rt;
+        window.addEventListener("resize", () => {
+          clearTimeout(rt);
+          rt = setTimeout(drawField, 150);
+        });
+
+        // ---------- send both at 2.4 kbps (real time)
+        const RATE = 2400,
+          BJ = 410104,
+          BL = 3.5;
+        const tJ = BJ / RATE,
+          tL = BL / RATE; // 170.9 s and 1.46 ms
+        const barL = document.getElementById("barL"),
+          barJ = document.getElementById("barJ");
+        const clockL = document.getElementById("clockL"),
+          clockJ = document.getElementById("clockJ");
+        const status = document.getElementById("sendStatus");
+        let raf = null,
+          t0 = 0,
+          saidL = false;
+        function frame(now) {
+          const t = (now - t0) / 1000;
+          const fl = Math.min(1, t / tL),
+            fj = Math.min(1, t / tJ);
+          barL.style.width = fl * 100 + "%";
+          barJ.style.width = fj * 100 + "%";
+          clockL.textContent = (Math.min(t, tL) * 1000).toFixed(1) + " ms";
+          clockJ.textContent = Math.min(t, tJ).toFixed(1) + " s";
+          if (fl >= 1 && !saidL) {
+            saidL = true;
+            status.textContent = "LACONIC token delivered after 1.5 ms. The photograph is still sending.";
+          }
+          if (fj < 1) raf = requestAnimationFrame(frame);
+          else {
+            status.textContent = "Photograph delivered after 171 s. Both give the same mission success.";
+            raf = null;
+          }
+        }
+        document.getElementById("sendBtn").addEventListener("click", () => {
+          if (raf) cancelAnimationFrame(raf);
+          saidL = false;
+          status.textContent = "";
+          t0 = performance.now();
+          raf = requestAnimationFrame(frame);
+        });
+        document.getElementById("resetBtn").addEventListener("click", () => {
+          if (raf) cancelAnimationFrame(raf);
+          raf = null;
+          saidL = false;
+          barL.style.width = barJ.style.width = "0%";
+          clockL.textContent = "0 ms";
+          clockJ.textContent = "0.0 s";
+          status.textContent = "";
+        });
+
+        // ---------- Lemma 2 safety check for 0-1 loss: safe iff g >= 2 delta
+        const g = document.getElementById("g"),
+          dl = document.getElementById("d");
+        const gOut = document.getElementById("gOut"),
+          dOut = document.getElementById("dOut");
+        const svg = document.getElementById("line"),
+          verdict = document.getElementById("verdict");
+        const X0 = 30,
+          X1 = 580,
+          GMAX = 3,
+          sx = (v) => X0 + ((X1 - X0) * v) / GMAX;
+        function draw() {
+          const gv = +g.value,
+            dv = +dl.value,
+            band = 2 * dv;
+          gOut.value = gv.toFixed(2);
+          dOut.value = dv.toFixed(2);
+          const bx = sx(Math.min(band, GMAX));
+          let ticks = "";
+          for (let v = 0; v <= GMAX; v += 0.5)
+            ticks += `<line x1="${sx(v)}" x2="${sx(v)}" y1="46" y2="52" stroke="#4A5668"/><text x="${sx(v)}" y="68" font-size="12" text-anchor="middle" fill="#4A5668">${v}</text>`;
+          svg.innerHTML =
+            `<rect x="${X0}" y="26" width="${bx - X0}" height="20" fill="#F6DFB4"/>` +
+            (band > 0.05
+              ? `<text x="${(X0 + bx) / 2}" y="20" font-size="12.5" text-anchor="middle" fill="#8A5300">band: 0 to 2δ = ${band.toFixed(2)}</text>`
+              : "") +
+            `<line x1="${X0}" x2="${X1}" y1="46" y2="46" stroke="#172131" stroke-width="1.5"/>` +
+            ticks +
+            `<text x="${X1}" y="82" font-size="12" text-anchor="end" fill="#4A5668">top-two margin g</text>` +
+            `<line x1="${sx(gv)}" x2="${sx(gv)}" y1="18" y2="46" stroke="#1B6CA8" stroke-width="3"/>` +
+            `<circle cx="${sx(gv)}" cy="18" r="5" fill="#1B6CA8"/>`;
+          if (gv >= band) {
+            verdict.className = "safe";
+            verdict.textContent = `g = ${gv.toFixed(2)} ≥ 2δ = ${band.toFixed(2)}: send the decision alone. It is the best action for every receiver within δ.`;
+          } else {
+            verdict.className = "band";
+            verdict.textContent = `g = ${gv.toFixed(2)} < 2δ = ${band.toFixed(2)}: in the band. Also send the rival actions and their margins, so each receiver can decide with its own prior.`;
+          }
+        }
+        g.addEventListener("input", draw);
+        dl.addEventListener("input", draw);
+        draw();
+      })();
+    </script>
+  </body>
+</html>
