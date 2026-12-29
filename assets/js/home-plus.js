@@ -12,8 +12,8 @@
   var tk = document.querySelector(".tk");
   if (tk) {
     var parts = [];
-    // One news item: the highlighted story (CoralLens grant), else the newest
-    var lead = document.querySelector('.hm-ni[data-spot="1"]') || document.querySelector(".hm-ni");
+    // One news item: the story pinned with `ticker: true` (CoralLens grant), else the highlighted one, else the newest
+    var lead = document.querySelector('.hm-ni[data-tick="1"]') || document.querySelector('.hm-ni[data-spot="1"]') || document.querySelector(".hm-ni");
     if (lead && lead.dataset.h) parts.push({ k: "news", ic: "fa-bolt", t: lead.dataset.h, href: "#hm-news" });
     function render() {
       var item = function (p) {

@@ -12,7 +12,7 @@ description: ""
 
   <section class="ga-hero" aria-label="At a glance">
     <div class="ga-stat"><span class="ga-stat-n" data-count="grant">9</span><span class="ga-stat-l">grants, allocations and student awards</span></div>
-    <div class="ga-stat"><span class="ga-stat-n" data-count="honor">8</span><span class="ga-stat-l">honors and distinctions</span></div>
+    <div class="ga-stat"><span class="ga-stat-n" data-count="honor">9</span><span class="ga-stat-l">honors and distinctions</span></div>
     <div class="ga-stat"><span class="ga-stat-n" data-to="13">13</span><span class="ga-stat-l">papers from the NSF CRII award</span></div>
   </section>
 
@@ -234,6 +234,17 @@ description: ""
   </article>
 
   <h2 class="ga-h2 ga-h2--next ga-h2--honors">Honors and distinctions</h2>
+
+  <article class="ga-row ga-honor" data-cat="honor">
+    <div class="ga-meta"><div class="ga-yearbig">2026</div></div>
+    <div class="ga-body">
+      <h3 class="ga-title">Top 50 Researchers in the United States in Privacy-Preserving Data Technologies</h3>
+      <p>Ranked <strong>#49 nationally</strong> in Scholarly Index's five-year research rankings for Privacy-Preserving Technologies in Data, recognizing research on federated learning, decentralized intelligence and privacy-preserving, trustworthy AI.</p>
+      <div class="ga-links">
+        <a href="https://scholarlyindex.com/rankings/topic/5y/T10764?country=US&q=&limit=100&page=1" target="_blank" rel="noopener">View the full rankings</a>
+      </div>
+    </div>
+  </article>
 
   <article class="ga-row ga-honor" data-cat="honor">
     <div class="ga-meta"><div class="ga-yearbig">2023–2026</div></div>

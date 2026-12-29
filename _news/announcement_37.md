@@ -2,6 +2,7 @@
 layout: post
 date: 2026-12-24
 spotlight: true
+ticker: true
 inline: true
 related_posts: false
 ---
